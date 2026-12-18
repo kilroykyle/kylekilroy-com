@@ -79,8 +79,8 @@
         },
         "geo": {
             "@type": "GeoCoordinates",
-            "latitude": 42.0887,
-            "longitude": -71.2495
+            "latitude": 42.1463,
+            "longitude": -71.2556
         },
         "hasOfferCatalog": {
             "@type": "OfferCatalog",
@@ -120,7 +120,7 @@
                 "name": "Do I need a permit for EV charger installation in Massachusetts?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Usually, yes. The exact requirements depend on the town and the installation. I will tell you what applies and handle the electrical permit and inspection side when it is part of my job."
+                    "text": "Usually, yes. The exact requirements depend on the town and the installation. I will tell you what applies and handle the electrical permit and inspection side when it is part of my job. You don't need to worry about any of the paperwork."
                 }
             },
             {
@@ -2049,6 +2049,128 @@
             .kilroy-hang { width: 104px; top: -33px; right: 5%; }
             .trust-bar { padding-top: 30px; }
         }
+        /* === ROUND 3 === */
+        /* Service area map */
+        .area-map {
+            display: block;
+            width: 100%;
+            max-width: 320px;
+            margin: 0 auto 18px;
+            overflow: visible;
+        }
+        .area-wire {
+            stroke: rgba(242, 183, 5, 0.45);
+            stroke-width: 1.2;
+            stroke-dasharray: 1;
+            stroke-dashoffset: 0;
+        }
+        .js-motion .service-area.reveal:not(.in) .area-wire { stroke-dashoffset: 1; }
+        .js-motion .service-area.reveal .area-wire { transition: stroke-dashoffset 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s; }
+        .area-dot { fill: #ffffff; }
+        .area-home { fill: var(--orange); stroke: #111111; stroke-width: 2; }
+        .area-home-ring {
+            fill: none;
+            stroke: var(--orange);
+            stroke-width: 2;
+            transform-box: fill-box;
+            transform-origin: center;
+        }
+        .js-motion .area-home-ring { animation: home-ring 2.6s ease-out infinite; }
+        @keyframes home-ring {
+            from { transform: scale(1); opacity: 0.8; }
+            to { transform: scale(3.2); opacity: 0; }
+        }
+        .area-labels text {
+            fill: rgba(255, 255, 255, 0.72);
+            font-family: 'Inter', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .area-labels .area-home-label {
+            fill: var(--orange);
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        /* Real reviews (hidden until there are some) */
+        #reviewList { margin-top: 40px; }
+        .review-card .review-date { font-size: 0.8125rem; color: var(--text-muted); }
+
+        /* Before and after slider (hidden until there are real photo pairs) */
+        .ba-list {
+            max-width: var(--max-width);
+            margin: 48px auto 0;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        .ba {
+            position: relative;
+            aspect-ratio: 4/3;
+            border-radius: var(--radius);
+            overflow: hidden;
+            user-select: none;
+            touch-action: pan-y;
+            background: rgba(120, 110, 95, 0.12);
+        }
+        .ba img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .ba .ba-after { clip-path: inset(0 0 0 var(--ba, 50%)); }
+        .ba-handle {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: var(--ba, 50%);
+            width: 3px;
+            margin-left: -1.5px;
+            background: var(--orange);
+            pointer-events: none;
+        }
+        .ba-handle::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 34px;
+            height: 34px;
+            margin: -17px 0 0 -17px;
+            border-radius: 50%;
+            background: #111111;
+            border: 2px solid var(--orange);
+            box-shadow: var(--shadow);
+        }
+        .ba-range {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: ew-resize;
+            margin: 0;
+        }
+        .ba-range:focus-visible + .ba-handle::after { outline: 3px solid var(--orange); outline-offset: 3px; }
+        .ba-tag {
+            position: absolute;
+            top: 12px;
+            padding: 4px 10px;
+            border-radius: 6px;
+            background: rgba(17, 17, 17, 0.75);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            pointer-events: none;
+        }
+        .ba-tag.before { left: 12px; }
+        .ba-tag.after { right: 12px; }
+        .ba-caption { margin-top: 10px; font-weight: 700; color: var(--text-primary); }
+        @media (max-width: 768px) { .ba-list { grid-template-columns: 1fr; } }
     </style>
     <script>
         // Turn on entrance animations only when scripts run and the visitor allows motion
@@ -2070,7 +2192,7 @@
     <nav class="nav" id="nav" role="navigation" aria-label="Main navigation">
         <div class="nav-inner">
             <a href="/" class="nav-brand" aria-label="Kilroy Electrical Contracting home">
-                <img src="images/kilroy-logo-contracting-black.png" alt="Kilroy Electrical Contracting" class="nav-logo" width="1290" height="737">
+                <img src="images/kilroy-logo-contracting-black-360.png" alt="Kilroy Electrical Contracting" class="nav-logo" width="360" height="206">
             </a>
             <ul class="nav-links" id="navLinks">
                 <li><a href="#services">Services</a></li>
@@ -2098,7 +2220,7 @@
         <section class="hero">
             <div class="hero-inner">
                 <div class="hero-text">
-                    <img src="images/kilroy-logo-contracting-white.png" alt="Kilroy Electrical Contracting" class="hero-logo" width="1290" height="737">
+                    <img src="images/kilroy-logo-contracting-white-760.png" alt="Kilroy Electrical Contracting" class="hero-logo" width="760" height="434">
                     <div class="hero-badge">
                         <div class="hero-badge-dot"></div>
                         Walpole and Norfolk County
@@ -2121,7 +2243,7 @@
 
         <!-- Trust Bar -->
         <div class="trust-bar">
-            <img src="images/kilroy-guy-filled-short.png" alt="" class="kilroy-hang" width="817" height="385" aria-hidden="true">
+            <img src="images/kilroy-guy-filled-short-320.png" alt="" class="kilroy-hang" width="320" height="151" aria-hidden="true">
             <div class="trust-bar-inner">
                 <div class="trust-item"><span class="trust-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg></span> MA Licensed</div>
                 <div class="trust-item"><span class="trust-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 10 4-1.8 7-5.5 7-10V6l-7-3z"/><path d="m9 12 2 2 4-4"/></svg></span> Fully Insured</div>
@@ -2223,6 +2345,8 @@
                     </div>
                 </div>
             </div>
+            <!-- Before and after slider: renders from SITE_BEFORE_AFTER in the script below. Hidden while the list is empty. -->
+            <div class="ba-list" id="beforeAfterList" hidden></div>
         </section>
 
         <!-- Reviews -->
@@ -2235,6 +2359,8 @@
                     <a class="btn-primary" href="https://www.google.com/maps/place/Kilroy+Electrical+Contracting/data=!4m2!3m1!1s0x0:0x76318f083d4cb8c5" target="_blank" rel="noopener">Review Us on Google</a>
                 </div>
             </div>
+            <!-- Real Google reviews render here from SITE_REVIEWS in the script below. Hidden while the list is empty. -->
+            <div class="reviews-grid" id="reviewList" hidden></div>
         </section>
 
         <!-- About -->
@@ -2244,7 +2370,7 @@
                     <img src="images/kitchen-rough-in.jpg" alt="Kitchen wall rough-in with electrical boxes and cable runs" width="600" height="450" loading="lazy" decoding="async">
                 </div>
                 <div class="about-content">
-                    <img src="images/kilroy-guy-black.png" alt="" class="about-mark" width="1290" height="385" aria-hidden="true">
+                    <img src="images/kilroy-guy-black-560.png" alt="" class="about-mark" width="560" height="167" aria-hidden="true">
                     <div class="section-label">About</div>
                     <h2 id="about-heading">Owner-Operated in Walpole</h2>
                     <p>I'm Kyle Kilroy. I run Kilroy Electrical Contracting LLC. When you call this number, you are talking to me.</p>
@@ -2376,6 +2502,7 @@
                     </div>
                     <div class="service-area">
                         <div class="service-area-inner">
+                            <svg class="area-map" viewBox="0 0 340 488" role="img" aria-labelledby="areaMapTitle"><title id="areaMapTitle">Map of the towns served around Walpole, Massachusetts</title><g class="area-wires"><line class="area-wire" pathLength="1" x1="157.5" y1="188.4" x2="222.7" y2="127.8"/><line class="area-wire" pathLength="1" x1="157.5" y1="188.4" x2="200.0" y2="80.2"/><line class="area-wire" pathLength="1" x1="157.5" y1="188.4" x2="300.0" y2="145.0"/><line class="area-wire" pathLength="1" x1="157.5" y1="188.4" x2="234.5" y2="244.2"/><line class="area-wire" pathLength="1" x1="157.5" y1="188.4" x2="168.1" y2="313.5"/><line class="area-wire" pathLength="1" x1="157.5" y1="188.4" x2="240.8" y2="40.0"/><line class="area-wire" pathLength="1" x1="157.5" y1="188.4" x2="70.6" y2="447.9"/><line class="area-wire" pathLength="1" x1="157.5" y1="188.4" x2="40.0" y2="149.5"/><line class="area-wire" pathLength="1" x1="157.5" y1="188.4" x2="103.0" y2="131.9"/><line class="area-wire" pathLength="1" x1="157.5" y1="188.4" x2="76.8" y2="232.8"/></g><g class="area-dots"><circle class="area-dot" cx="222.7" cy="127.8" r="4"/><circle class="area-dot" cx="200.0" cy="80.2" r="4"/><circle class="area-dot" cx="300.0" cy="145.0" r="4"/><circle class="area-dot" cx="234.5" cy="244.2" r="4"/><circle class="area-dot" cx="168.1" cy="313.5" r="4"/><circle class="area-dot" cx="240.8" cy="40.0" r="4"/><circle class="area-dot" cx="70.6" cy="447.9" r="4"/><circle class="area-dot" cx="40.0" cy="149.5" r="4"/><circle class="area-dot" cx="103.0" cy="131.9" r="4"/><circle class="area-dot" cx="76.8" cy="232.8" r="4"/></g><circle class="area-home-ring" cx="157.5" cy="188.4" r="7"/><circle class="area-home" cx="157.5" cy="188.4" r="6.5"/><g class="area-labels"><text x="231.7" y="131.8" text-anchor="start">Norwood</text><text x="191.0" y="84.2" text-anchor="end">Westwood</text><text x="300.0" y="164.0" text-anchor="middle">Canton</text><text x="243.5" y="248.2" text-anchor="start">Sharon</text><text x="177.1" y="317.5" text-anchor="start">Foxborough</text><text x="249.8" y="44.0" text-anchor="start">Dedham</text><text x="79.6" y="451.9" text-anchor="start">North Attleborough</text><text x="40.0" y="168.5" text-anchor="middle">Millis</text><text x="103.0" y="120.9" text-anchor="middle">Medfield</text><text x="85.8" y="236.8" text-anchor="start">Norfolk</text><text class="area-home-label" x="168.5" y="206.4" text-anchor="start">Walpole</text></g></svg>
                             <p><strong>Service Area:</strong> Walpole, Norwood, Westwood, Canton, Sharon, Foxborough, Dedham, North Attleborough, Millis, Medfield, Norfolk, and surrounding towns.</p>
                         </div>
                     </div>
@@ -2538,9 +2665,10 @@
 
     <!-- Footer -->
     <footer class="footer">
-        <img src="images/kilroy-logo-contracting-white.png" alt="Kilroy Electrical Contracting" class="footer-logo" width="1290" height="737">
+        <img src="images/kilroy-logo-contracting-white-360.png" alt="Kilroy Electrical Contracting" class="footer-logo" width="360" height="206">
         <p>&copy; <span id="year">2026</span> Kilroy Electrical Contracting LLC. Licensed Electrician, Walpole, MA.</p>
         <p>Licensed &amp; Insured &bull; Owner-Operated &bull; Walpole, MA</p>
+        <!-- License line goes here once Kyle confirms the license type and number to show (237 CMR 18.01(2)). Example format: <p>MA [license type] Lic. No. [number]</p> -->
     </footer>
 
 
@@ -3047,7 +3175,7 @@
         const peek = document.createElement('div');
         peek.className = 'kilroy-peek';
         peek.setAttribute('aria-hidden', 'true');
-        peek.innerHTML = '<div class="kilroy-peek-bubble">Kilroy was here</div><img src="images/kilroy-guy-filled-short.png" alt="">';
+        peek.innerHTML = '<div class="kilroy-peek-bubble">Kilroy was here</div><img src="images/kilroy-guy-filled-short-320.png" alt="">';
         document.body.appendChild(peek);
         let peekTimer;
         function kilroyPeek() {
@@ -3087,7 +3215,7 @@
                 '<div class="game-card">' +
                 '<button type="button" class="lightbox-btn lightbox-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>' +
                 '<div class="game-soon">' +
-                '<img src="images/kilroy-guy-white.png" alt="" class="game-soon-mark">' +
+                '<img src="images/kilroy-guy-white-400.png" alt="" class="game-soon-mark">' +
                 '<div class="game-title">You found the panel</div>' +
                 '<p class="game-sub">Something is being wired up back here. Check back soon.</p>' +
                 '</div>' +
@@ -3145,6 +3273,66 @@
                 typed = (typed + e.key.toLowerCase()).slice(-7);
                 if (typed === 'breaker' && !game.classList.contains('open')) openGame();
             });
+        })();
+        // ===== Round 3: real reviews and before/after pairs =====
+        // Add only real Google reviews, copied word for word, with the reviewer's name as Google shows it.
+        // Example: { name: 'First L.', stars: 5, date: 'December 2026', text: 'Exact review text.' }
+        const SITE_REVIEWS = [];
+        // Add only real before and after photo pairs of the same spot from Kyle's own jobs.
+        // Example: { title: 'Panel swap', before: 'images/ba-panel-before.jpg', after: 'images/ba-panel-after.jpg', alt: 'Old panel and new panel in a Walpole basement' }
+        const SITE_BEFORE_AFTER = [];
+
+        (function () {
+            const list = document.getElementById('reviewList');
+            if (!list || !SITE_REVIEWS.length) return;
+            SITE_REVIEWS.forEach(r => {
+                const card = document.createElement('div');
+                card.className = 'review-card';
+                const stars = document.createElement('div');
+                stars.className = 'review-stars';
+                stars.setAttribute('aria-label', r.stars + ' out of 5 stars');
+                stars.textContent = '\u2605'.repeat(r.stars);
+                const text = document.createElement('p');
+                text.className = 'review-text';
+                text.textContent = '"' + r.text + '"';
+                const author = document.createElement('div');
+                author.className = 'review-author';
+                author.innerHTML = '<div class="review-avatar"></div><div><div class="review-name"></div><div class="review-date"></div></div>';
+                author.querySelector('.review-avatar').textContent = r.name.charAt(0).toUpperCase();
+                author.querySelector('.review-name').textContent = r.name;
+                author.querySelector('.review-date').textContent = (r.date || '') + ' on Google';
+                card.append(stars, text, author);
+                list.appendChild(card);
+            });
+            list.hidden = false;
+        })();
+
+        (function () {
+            const list = document.getElementById('beforeAfterList');
+            if (!list || !SITE_BEFORE_AFTER.length) return;
+            SITE_BEFORE_AFTER.forEach(pair => {
+                const wrap = document.createElement('figure');
+                const box = document.createElement('div');
+                box.className = 'ba';
+                box.innerHTML =
+                    '<img class="ba-before" loading="lazy" decoding="async" alt="">' +
+                    '<img class="ba-after" loading="lazy" decoding="async" alt="">' +
+                    '<input type="range" class="ba-range" min="0" max="100" value="50">' +
+                    '<span class="ba-handle" aria-hidden="true"></span>' +
+                    '<span class="ba-tag before" aria-hidden="true">Before</span><span class="ba-tag after" aria-hidden="true">After</span>';
+                box.querySelector('.ba-before').src = pair.before;
+                box.querySelector('.ba-after').src = pair.after;
+                box.querySelector('.ba-after').alt = pair.alt || '';
+                const range = box.querySelector('.ba-range');
+                range.setAttribute('aria-label', 'Slide to compare before and after' + (pair.title ? ': ' + pair.title : ''));
+                range.addEventListener('input', () => box.style.setProperty('--ba', range.value + '%'));
+                const cap = document.createElement('figcaption');
+                cap.className = 'ba-caption';
+                cap.textContent = pair.title || '';
+                wrap.append(box, cap);
+                list.appendChild(wrap);
+            });
+            list.hidden = false;
         })();
     </script>
 </body>
