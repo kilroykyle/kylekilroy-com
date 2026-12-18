@@ -738,7 +738,7 @@
         .portfolio-item:hover .portfolio-overlay {
             opacity: 1;
         }
-        .portfolio-overlay h4 {
+        .portfolio-overlay h3 {
             color: white;
             font-size: 1.125rem;
             font-weight: 700;
@@ -1227,7 +1227,7 @@
             border-top: 1px solid rgba(255, 255, 255, 0.08);
             padding: 40px 24px;
             text-align: center;
-            color: rgba(255, 255, 255, 0.4);
+            color: rgba(255, 255, 255, 0.62);
             font-size: 0.875rem;
         }
         .footer p + p {
@@ -2305,42 +2305,42 @@
                 <div class="portfolio-item">
                     <img src="images/kitchen-rough-in.jpg" alt="Kitchen wall rough-in with electrical boxes and cable runs" width="600" height="450" loading="lazy" decoding="async">
                     <div class="portfolio-overlay">
-                        <h4>Kitchen Rough-In</h4>
+                        <h3>Kitchen Rough-In</h3>
                         <p>Boxes and cable runs before the walls close</p>
                     </div>
                 </div>
                 <div class="portfolio-item">
                     <img src="images/kitchen-lighting-layout.jpg" alt="Recessed light housings set in exposed ceiling framing" width="600" height="450" loading="lazy" decoding="async">
                     <div class="portfolio-overlay">
-                        <h4>Lighting Layout</h4>
+                        <h3>Lighting Layout</h3>
                         <p>Recessed cans set in the ceiling framing</p>
                     </div>
                 </div>
                 <div class="portfolio-item">
                     <img src="images/kitchen-appliance-runs.jpg" alt="Labeled kitchen appliance cable runs stapled to framing" width="600" height="450" loading="lazy" decoding="async">
                     <div class="portfolio-overlay">
-                        <h4>Appliance Runs</h4>
+                        <h3>Appliance Runs</h3>
                         <p>Dishwasher, microwave, disposal, and small-appliance circuits labeled</p>
                     </div>
                 </div>
                 <div class="portfolio-item">
                     <img src="images/kitchen-switch-box.jpg" alt="Lighting switch box with labeled cables landed in the box" width="600" height="450" loading="lazy" decoding="async">
                     <div class="portfolio-overlay">
-                        <h4>Switch Box</h4>
+                        <h3>Switch Box</h3>
                         <p>Lighting circuits landed and labeled</p>
                     </div>
                 </div>
                 <div class="portfolio-item">
                     <img src="images/kitchen-device-box.jpg" alt="Kitchen device box mounted between studs with labeled cables" width="600" height="450" loading="lazy" decoding="async">
                     <div class="portfolio-overlay">
-                        <h4>Device Box</h4>
+                        <h3>Device Box</h3>
                         <p>Kitchen and island circuits landed in the box</p>
                     </div>
                 </div>
                 <div class="portfolio-item">
                     <img src="images/kitchen-cable-routing.jpg" alt="Labeled kitchen cables routed along ceiling framing" width="600" height="450" loading="lazy" decoding="async">
                     <div class="portfolio-overlay">
-                        <h4>Cable Routing</h4>
+                        <h3>Cable Routing</h3>
                         <p>Appliance runs kept together and labeled</p>
                     </div>
                 </div>
@@ -3107,7 +3107,7 @@
                 current = (i + photoItems.length) % photoItems.length;
                 const item = photoItems[current];
                 const img = item.querySelector('img');
-                const h = item.querySelector('h4');
+                const h = item.querySelector('h3');
                 const p = item.querySelector('p');
                 lbImg.classList.add('swapping');
                 setTimeout(() => {
@@ -3132,7 +3132,7 @@
             }
 
             photoItems.forEach((item, i) => {
-                const h = item.querySelector('h4');
+                const h = item.querySelector('h3');
                 item.setAttribute('tabindex', '0');
                 item.setAttribute('role', 'button');
                 item.setAttribute('aria-label', 'View larger photo' + (h ? ': ' + h.textContent : ''));
@@ -3175,7 +3175,7 @@
         const peek = document.createElement('div');
         peek.className = 'kilroy-peek';
         peek.setAttribute('aria-hidden', 'true');
-        peek.innerHTML = '<div class="kilroy-peek-bubble">Kilroy was here</div><img src="images/kilroy-guy-filled-short-320.png" alt="">';
+        peek.innerHTML = '<div class="kilroy-peek-bubble">Kilroy was here</div><img src="images/kilroy-guy-filled-short-320.png" width="320" height="151" loading="lazy" decoding="async" alt="">';
         document.body.appendChild(peek);
         let peekTimer;
         function kilroyPeek() {
@@ -3215,7 +3215,7 @@
                 '<div class="game-card">' +
                 '<button type="button" class="lightbox-btn lightbox-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>' +
                 '<div class="game-soon">' +
-                '<img src="images/kilroy-guy-white-400.png" alt="" class="game-soon-mark">' +
+                '<img src="images/kilroy-guy-white-400.png" width="400" height="119" alt="" class="game-soon-mark">' +
                 '<div class="game-title">You found the panel</div>' +
                 '<p class="game-sub">Something is being wired up back here. Check back soon.</p>' +
                 '</div>' +
