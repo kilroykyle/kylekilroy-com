@@ -3024,7 +3024,7 @@
         console.log('%cKilroy was here.', 'font-size:16px;font-weight:bold;color:#f2b705');
         console.log('Try tapping the logo at the bottom of the page five times.');
 
-        // 1. Kilroy peeks over the bottom of the screen (tap the big hero logo 3 times, or the old up-up-down-down code)
+        // 1. Kilroy peeks over the bottom of the screen (tap the big hero logo 4 times, or the old up-up-down-down code)
         const peek = document.createElement('div');
         peek.className = 'kilroy-peek';
         peek.setAttribute('aria-hidden', 'true');
@@ -3046,7 +3046,7 @@
                 if (count >= needed) { count = 0; e.preventDefault(); fn(); }
             });
         }
-        tapCounter(document.querySelector('.hero-logo'), 3, kilroyPeek);
+        tapCounter(document.querySelector('.hero-logo'), 4, kilroyPeek);
         const secretCode = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
         let codeIdx = 0;
         document.addEventListener('keydown', (e) => {
