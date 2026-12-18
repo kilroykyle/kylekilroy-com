@@ -3275,7 +3275,11 @@
             heroActionsGone = true;
         }
         if (contactSection && 'IntersectionObserver' in window) {
-            new IntersectionObserver(() => updateActionBar()).observe(contactSection);
+            new IntersectionObserver((entries) => {
+                contactInView = entries[0].isIntersecting;
+                updateToTop();
+                updateActionBar();
+            }).observe(contactSection);
         }
         updateActionBar();
 
