@@ -371,7 +371,7 @@
 
         /* === HERO === */
         .hero {
-            background: linear-gradient(135deg, #111111 0%, #161616 58%, #1c1c1c 100%);
+            background: #111111;
             border-bottom: 6px solid var(--orange);
             color: white;
             padding: 80px 24px 100px;
@@ -383,7 +383,6 @@
             position: absolute;
             inset: 0;
             background:
-                radial-gradient(ellipse at 18% 42%, rgba(241, 63, 34, 0.13) 0%, transparent 58%),
                 linear-gradient(115deg, transparent 0 62%, rgba(255,255,255,0.035) 62% 63%, transparent 63% 100%);
             pointer-events: none;
         }
@@ -1179,7 +1178,7 @@
         }
         .story-branch.active::after {
             content: "Open";
-            color: var(--orange);
+            color: #ffffff;
         }
         .quote-step-title {
             color: white;
@@ -1188,7 +1187,7 @@
             margin-bottom: 8px;
         }
         .category-status {
-            color: var(--orange);
+            color: #ffffff;
             font-size: 0.88rem;
             font-weight: 700;
             margin: -4px 0 14px;
@@ -1353,7 +1352,7 @@
 
         /* Nav: active section underline */
         .nav-links a.active {
-            color: var(--blue);
+            color: #ffffff;
         }
         .nav-links a.active::after {
             width: 100%;
@@ -1617,7 +1616,7 @@
             max-width: 380px;
             margin: 0 auto 10px;
         }
-        .form-success p a { color: var(--orange); font-weight: 700; }
+        .form-success p a { color: #ffffff; font-weight: 700; text-decoration: underline; text-decoration-color: var(--orange); text-underline-offset: 3px; }
         .form-reset {
             margin-top: 14px;
             background: none;
@@ -1696,7 +1695,7 @@
             height: 60vmax;
             left: -10vmax;
             top: -20vmax;
-            background: radial-gradient(circle, rgba(241, 63, 34, 0.09) 0%, transparent 60%);
+            background: none;
             pointer-events: none;
         }
         .js-motion .hero::after {
