@@ -3731,7 +3731,8 @@
                     author.className = 'review-author';
                     author.innerHTML = '<div class="review-avatar" aria-hidden="true"></div><div><div class="review-name"></div><div class="review-date"></div></div>';
                     const label = showNames ? (r.name || 'Google reviewer') : (r.job || 'Google review');
-                    author.querySelector('.review-avatar').textContent = label.charAt(0).toUpperCase();
+                    const avatar = author.querySelector('.review-avatar');
+                    if (showNames) avatar.textContent = label.charAt(0).toUpperCase(); else avatar.remove();
                     author.querySelector('.review-name').textContent = label;
                     author.querySelector('.review-date').textContent = (r.date ? r.date + ' \u00B7 ' : '') + 'Google review';
                     card.append(stars, text, author);
