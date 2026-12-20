@@ -2422,9 +2422,10 @@
             .rv-score-num { font-size: 2.75rem; }
         }
 
-        /* Hidden link: the second footer dot opens the Storm Crew demo. Looks like plain text until hovered. */
-        .footer-dot { color: inherit; text-decoration: none; padding: 6px 4px; margin: -6px -4px; }
-        .footer-dot:hover, .footer-dot:focus-visible { color: var(--orange); }
+        /* Small labeled footer link to the Storm Crew game demo. */
+        .footer p.footer-extra { margin-top: 14px; font-size: 0.8125rem; }
+        .footer-extra a { display: inline-block; padding: 6px 8px; color: rgba(255, 255, 255, 0.62); text-decoration: underline; text-decoration-color: rgba(255, 255, 255, 0.25); text-underline-offset: 3px; }
+        .footer-extra a:hover, .footer-extra a:focus-visible { color: var(--orange); text-decoration-color: currentColor; }
     </style>
     <script>
         // Turn on entrance animations only when scripts run and the visitor allows motion
@@ -2963,9 +2964,10 @@
     <footer class="footer">
         <img src="images/kilroy-logo-contracting-white-360.png" alt="Kilroy Electrical Contracting" class="footer-logo" width="360" height="206">
         <p>&copy; <span id="year">2026</span> Kilroy Electrical Contracting LLC. Licensed Electrician, Walpole, MA.</p>
-        <p>Licensed &amp; Insured &bull; Owner-Operated <a class="footer-dot" href="https://stormcrew.kilroyelectrical.com/" target="_blank" rel="noopener" aria-label="Storm Crew">&bull;</a> Walpole, MA</p>
+        <p>Licensed &amp; Insured &bull; Owner-Operated &bull; Walpole, MA</p>
         <!-- License line required by 237 CMR 18.01(2). Written as on the Registered Master Electrician card (Robert F Kilroy, 16488 A, expires 07/31/2028), checked Dec 19, 2026. -->
         <p>MA Master Electrician License 16488 A</p>
+        <p class="footer-extra"><a href="https://stormcrew.kilroyelectrical.com/" target="_blank" rel="noopener">Storm Crew</a></p>
     </footer>
 
 
