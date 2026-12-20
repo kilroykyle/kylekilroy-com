@@ -2360,6 +2360,9 @@
             .owner-text { font-size: 0.95rem; }
         }
         @media print { .owner-strip { background: white; } }
+        /* v1.8: short line under the hero headline */
+        .hero-tagline { margin: 14px 0 0; font-size: clamp(1.125rem, 1.6vw, 1.375rem); font-weight: 700; color: #ffffff; line-height: 1.35; }
+        .hero-tagline + .hero-subtitle { margin-top: 12px; }
     </style>
     <script>
         // Turn on entrance animations only when scripts run and the visitor allows motion
@@ -2415,6 +2418,7 @@
                         Licensed Electrician &middot; Walpole, MA
                     </div>
                     <h1>Bringing your <span class="accent">projects</span> to life.</h1>
+                    <p class="hero-tagline">That fix you keep putting off? Consider it handled.</p>
                     <p class="hero-subtitle">From one new outlet to a full remodel, residential and small commercial electrical work around Walpole and Norfolk County. Tell me what you have in mind.</p>
                     <div class="hero-actions">
                         <a href="tel:7814924278" class="btn-primary">Call or Text</a>
