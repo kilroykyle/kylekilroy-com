@@ -178,7 +178,7 @@
             font-size: 0.9375rem;
             text-align: center;
         }
-        .note a, .partner-meta a { color: var(--orange-dark); font-weight: 700; white-space: nowrap; }
+        .note a { color: var(--orange-dark); font-weight: 700; white-space: nowrap; }
 
         .footer {
             background: var(--black);
@@ -206,15 +206,15 @@
         .arrow-relay svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.38s cubic-bezier(0.4, 0, 0.2, 1); }
         .arrow-relay svg + svg { transform: translateX(-140%); }
         .partner { transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease; }
-        .note a, .partner-meta a { text-decoration: none; background-image: linear-gradient(rgba(210, 58, 30, 0.3), rgba(210, 58, 30, 0.3)), linear-gradient(currentColor, currentColor); background-repeat: no-repeat; background-position: 0 100%, 0 100%; background-size: 100% 1px, 0 2px; transition: background-size 0.35s cubic-bezier(0.4, 0, 0.2, 1); }
+        .note a { text-decoration: none; background-image: linear-gradient(rgba(210, 58, 30, 0.3), rgba(210, 58, 30, 0.3)), linear-gradient(currentColor, currentColor); background-repeat: no-repeat; background-position: 0 100%, 0 100%; background-size: 100% 1px, 0 2px; transition: background-size 0.35s cubic-bezier(0.4, 0, 0.2, 1); }
         @media (hover: hover) {
             a:hover > .arrow-relay svg:first-child, a:focus-visible > .arrow-relay svg:first-child { transform: translateX(140%); }
             a:hover > .arrow-relay svg + svg, a:focus-visible > .arrow-relay svg + svg { transform: translateX(0); }
             .partner:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(17, 17, 17, 0.08); }
-            .note a:hover, .note a:focus-visible, .partner-meta a:hover, .partner-meta a:focus-visible { background-size: 100% 1px, 100% 2px; }
+            .note a:hover, .note a:focus-visible { background-size: 100% 1px, 100% 2px; }
         }
         @media (prefers-reduced-motion: reduce) {
-            .arrow-relay svg, .partner, .note a, .partner-meta a { transition: none; }
+            .arrow-relay svg, .partner, .note a { transition: none; }
             .partner:hover { transform: none; }
         }
     </style>
@@ -270,18 +270,18 @@
                     <span><strong>In business since:</strong> 2008</span>
                 </div>
             </article>
-            <!-- Details from the company's own site (ondisplaycollective.com), checked Dec 21, 2026. Added at Kyle's request Dec 21, 2026. -->
+            <!-- Details from the company's own site, checked Dec 21, 2026. Added at Kyle's request Dec 21, 2026. Instagram only: Kyle says Jack uses Instagram exclusively. -->
             <article class="partner">
                 <div>
                     <div class="partner-trade">Photography</div>
                     <h2>On Display Collective</h2>
                 </div>
-                <a class="partner-link" href="https://ondisplaycollective.com/" target="_blank" rel="noopener">Visit website<span class="arrow-relay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+                <a class="partner-link" href="https://www.instagram.com/ondisplaycollective/" target="_blank" rel="noopener">View Instagram<span class="arrow-relay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
                 <p class="partner-desc">Car photography and reels for owners, shops and meets: car shoots, rolling shots, meet and event coverage, and shop or sale sets.</p>
                 <div class="partner-meta">
                     <span><strong>Photographer:</strong> Jack Robichaud</span>
                     <span><strong>Serves:</strong> New England</span>
-                    <span><strong>Instagram:</strong> <a href="https://www.instagram.com/ondisplaycollective/" target="_blank" rel="noopener">@ondisplaycollective</a></span>
+                    <span><strong>Instagram:</strong> @ondisplaycollective</span>
                 </div>
             </article>
         </section>
