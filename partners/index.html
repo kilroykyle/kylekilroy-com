@@ -167,6 +167,8 @@
             white-space: nowrap;
         }
         .partner-link:hover { background: var(--black); color: #fff; }
+        .partner-actions { grid-row: 1 / span 2; grid-column: 2; align-self: center; display: flex; flex-direction: column; gap: 8px; }
+        .partner-actions .partner-link { justify-content: center; }
         .partner.is-pending { border-left-color: var(--border); background: var(--mist); }
         .partner.is-pending h2 { color: #6b6b6b; }
 
@@ -199,6 +201,8 @@
             .partners { padding: 40px 16px 64px; gap: 16px; }
             .partner { grid-template-columns: 1fr; padding: 24px 22px; }
             .partner-link { grid-row: auto; grid-column: 1; justify-self: start; margin-top: 6px; }
+            .partner-actions { grid-row: auto; grid-column: 1; flex-direction: row; flex-wrap: wrap; margin-top: 6px; }
+            .partner-actions .partner-link { margin-top: 0; }
         }
         /* Micro-interactions (Dec 21): arrow relay, card lift, drawn underline. Mouse users only; off for reduced motion. */
         .partner-link { gap: 8px; transition: background 0.25s ease, color 0.25s ease; }
@@ -284,6 +288,25 @@
                     <span><strong>Based in:</strong> Walpole, MA</span>
                     <span><strong>In business since:</strong> 2008</span>
                     <span><strong>Phone:</strong> 508-596-0483</span>
+                </div>
+            </article>
+
+            <!-- Added at Kyle's request Dec 21, 2026. Mike Orsi OK'd being listed and sent this wording by text. Website checked Dec 21, 2026: same name, Sutton, MA and phone. -->
+            <article class="partner">
+                <div>
+                    <div class="partner-trade">Property Services</div>
+                    <h2>Eagle Eye Contracting</h2>
+                </div>
+                <div class="partner-actions">
+                    <a class="partner-link" href="https://eagleeyetoday.com/" target="_blank" rel="noopener">Visit website<span class="arrow-relay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+                    <a class="partner-link" href="tel:5082418580">Call 508-241-8580<span class="arrow-relay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+                </div>
+                <p class="partner-desc">Property management, dumpster rental and rental property turnovers.</p>
+                <div class="partner-meta">
+                    <span><strong>Owner:</strong> Mike Orsi</span>
+                    <span><strong>Based in:</strong> Sutton, MA</span>
+                    <span><strong>Serves:</strong> All of Massachusetts</span>
+                    <span><strong>Phone:</strong> 508-241-8580</span>
                 </div>
             </article>
 
