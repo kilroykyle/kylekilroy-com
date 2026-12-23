@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="robots" content="noindex">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Privacy | Kilroy Electrical | Walpole, MA</title>
+    <meta name="description" content="What the Kilroy Electrical website collects when you send a quote request, and where it goes.">
+    <link rel="canonical" href="https://kilroyelectrical.com/privacy/">
+    <meta name="theme-color" content="#111111">
+    <link rel="icon" type="image/png" href="/images/kilroy-favicon.png">
+    <link rel="apple-touch-icon" href="/images/kilroy-favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --orange: #F13F22;
+            --orange-dark: #D23A1E;
+            --orange-darker: #B3311A;
+            --black: #111111;
+            --mist: #F2F2F0;
+            --border: #DEDEDA;
+            --text-secondary: #5C5C5C;
+            --radius-lg: 16px;
+            --max-width: 1200px;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { -webkit-text-size-adjust: 100%; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            color: var(--black);
+            background: #ffffff;
+            line-height: 1.6;
+        }
+        a { color: inherit; }
+        a:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+        .skip-link { position: absolute; left: -9999px; }
+        .skip-link:focus { left: 12px; top: 12px; background: #fff; color: #111; padding: 8px 12px; z-index: 2000; }
+
+        .emergency-bar {
+            background: var(--black);
+            border-bottom: 3px solid var(--orange);
+            color: #fff;
+            text-align: center;
+            padding: 10px 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+        .nav {
+            position: sticky;
+            top: 0;
+            background: rgba(17, 17, 17, 0.97);
+            border-bottom: 1px solid #2a2a2a;
+            z-index: 1000;
+        }
+        .nav-inner {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 24px;
+            height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .nav-logo { height: 52px; width: auto; display: block; }
+        .nav-right { display: flex; align-items: center; gap: 22px; }
+        .nav-home { color: rgba(255,255,255,0.8); text-decoration: none; font-weight: 500; font-size: 0.9375rem; }
+        .nav-home:hover { color: #fff; }
+        .nav-cta {
+            display: inline-flex;
+            align-items: center;
+            background: var(--orange-dark);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9375rem;
+            text-decoration: none;
+        }
+        .nav-cta:hover { background: var(--orange-darker); }
+
+        .page-head {
+            background: var(--black);
+            color: #fff;
+            text-align: center;
+            padding: 72px 24px 64px;
+        }
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.8125rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.72);
+            margin-bottom: 14px;
+        }
+        .section-label::before, .section-label::after { content: ''; width: 28px; height: 2px; background: currentColor; opacity: 0.6; }
+        h1 {
+            font-family: 'Anton', 'Inter', sans-serif;
+            font-weight: 400;
+            text-transform: uppercase;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            line-height: 1.05;
+            letter-spacing: 0.01em;
+        }
+        .page-head p {
+            max-width: 620px;
+            margin: 18px auto 0;
+            color: rgba(255,255,255,0.75);
+            font-size: 1.0625rem;
+        }
+
+        .partners {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 64px 24px 80px;
+            display: grid;
+            gap: 20px;
+        }
+        .partner {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 8px 24px;
+            align-items: start;
+            padding: 30px 32px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            background: #fff;
+            border-left: 4px solid var(--orange);
+        }
+        .partner-trade {
+            font-size: 0.8125rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--orange-dark);
+        }
+        .partner h2 {
+            font-family: 'Anton', 'Inter', sans-serif;
+            font-weight: 400;
+            font-size: 1.75rem;
+            line-height: 1.15;
+            letter-spacing: 0.01em;
+            margin-top: 4px;
+        }
+        .partner-desc { grid-column: 1 / -1; color: var(--text-secondary); font-size: 1rem; max-width: 720px; }
+        .partner-meta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 0.9375rem; color: #333; }
+        .partner-meta strong { font-weight: 600; color: var(--black); }
+        .partner-link {
+            grid-row: 1 / span 2;
+            grid-column: 2;
+            align-self: center;
+            display: inline-flex;
+            align-items: center;
+            background: #fff;
+            color: var(--black);
+            border: 2px solid var(--black);
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.9375rem;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        .partner-link:hover { background: var(--black); color: #fff; }
+        .partner-actions { grid-row: 1 / span 2; grid-column: 2; align-self: center; display: flex; flex-direction: column; gap: 8px; }
+        .partner-actions .partner-link { justify-content: center; align-self: stretch; }
+        .partner.is-pending { border-left-color: var(--border); background: var(--mist); }
+        .partner.is-pending h2 { color: #6b6b6b; }
+
+        .note {
+            max-width: 1000px;
+            margin: -40px auto 72px;
+            padding: 0 24px;
+            color: var(--text-secondary);
+            font-size: 0.9375rem;
+            text-align: center;
+        }
+        .note a { color: var(--orange-dark); font-weight: 700; white-space: nowrap; }
+
+        .footer {
+            background: var(--black);
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding: 40px 24px;
+            text-align: center;
+            color: rgba(255,255,255,0.62);
+            font-size: 0.875rem;
+        }
+        .footer p + p { margin-top: 8px; }
+        .footer-logo { height: 76px; width: auto; margin: 0 auto 18px; display: block; }
+
+        @media (max-width: 640px) {
+            .nav-inner { height: 64px; padding: 0 16px; }
+            .nav-logo { height: 44px; }
+            .nav-home { display: none; }
+            .page-head { padding: 52px 20px 48px; }
+            .partners { padding: 40px 16px 64px; gap: 16px; }
+            .partner { grid-template-columns: 1fr; padding: 24px 22px; }
+            .partner-link { grid-row: auto; grid-column: 1; justify-self: start; margin-top: 6px; }
+            .partner-actions { grid-row: auto; grid-column: 1; flex-direction: row; flex-wrap: wrap; margin-top: 6px; }
+            .partner-actions .partner-link { margin-top: 0; }
+        }
+        /* Micro-interactions (Dec 21): arrow relay, card lift, drawn underline. Mouse users only; off for reduced motion. */
+        .partner-link { gap: 8px; transition: background 0.25s ease, color 0.25s ease; }
+        .arrow-relay { position: relative; display: inline-block; width: 1em; height: 1em; overflow: hidden; flex-shrink: 0; }
+        .arrow-relay svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.38s cubic-bezier(0.4, 0, 0.2, 1); }
+        .arrow-relay svg + svg { transform: translateX(-140%); }
+        .partner { transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease; }
+        .note a { text-decoration: none; background-image: linear-gradient(rgba(210, 58, 30, 0.3), rgba(210, 58, 30, 0.3)), linear-gradient(currentColor, currentColor); background-repeat: no-repeat; background-position: 0 100%, 0 100%; background-size: 100% 1px, 0 2px; transition: background-size 0.35s cubic-bezier(0.4, 0, 0.2, 1); }
+        @media (hover: hover) {
+            a:hover > .arrow-relay svg:first-child, a:focus-visible > .arrow-relay svg:first-child { transform: translateX(140%); }
+            a:hover > .arrow-relay svg + svg, a:focus-visible > .arrow-relay svg + svg { transform: translateX(0); }
+            .partner:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(17, 17, 17, 0.08); }
+            .note a:hover, .note a:focus-visible { background-size: 100% 1px, 100% 2px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .arrow-relay svg, .partner, .note a { transition: none; }
+            .partner:hover { transform: none; }
+        }
+        .privacy { max-width: 760px; margin: 0 auto; padding: 56px 24px 80px; }
+        .privacy h2 { font-family: 'Anton', sans-serif; font-weight: 400; font-size: 1.5rem; letter-spacing: 0.01em; margin: 36px 0 10px; color: var(--black); }
+        .privacy h2:first-child { margin-top: 0; }
+        .privacy p { color: #333; line-height: 1.7; margin: 0 0 12px; }
+        .privacy a { color: var(--orange-darker); font-weight: 600; }
+        .privacy .updated { margin-top: 32px; color: var(--text-secondary); font-size: 0.9375rem; }
+    </style>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="emergency-bar">
+        Electrical problem? <a href="tel:7814924278">Call or text 781-492-4278</a>
+    </div>
+    <nav class="nav" aria-label="Main navigation">
+        <div class="nav-inner">
+            <a href="/" aria-label="Kilroy Electrical Contracting home">
+                <img src="/images/kilroy-logo-contracting-white-360.png" alt="Kilroy Electrical Contracting" class="nav-logo" width="360" height="206">
+            </a>
+            <div class="nav-right">
+                <a href="/" class="nav-home">Back to home</a>
+                <a href="tel:7814924278" class="nav-cta">781-492-4278</a>
+            </div>
+        </div>
+    </nav>
+
+    <main id="main-content">
+        <header class="page-head">
+            <div class="section-label">Your information</div>
+            <h1>Privacy</h1>
+            <p>This is a small site and it collects very little. Here is what happens when you use it.</p>
+        </header>
+
+        <section class="privacy" aria-label="Privacy details">
+            <h2>When you send a quote request</h2>
+            <p>The form asks for the job details, the town, your name and your phone number. You can also add a street address, email, property type, wall and ceiling access, timeline and how you heard about me.</p>
+            <p>The form is sent through Formspree, a form service, which emails it to me and keeps a copy in my Formspree account. I use it to get back to you and price the job. I don't sell it or share it with anyone else.</p>
+
+            <h2>Photos you text me</h2>
+            <p>Photos you text to 781-492-4278 come to my phone like any other text.</p>
+
+            <h2>Where you found the site</h2>
+            <p>If you open the site from a yard sign, a door hanger or a tagged link, the site saves that tag in your browser and sends it with your quote request, so I know which ads work. It stays on your device. Clearing your browser data removes it.</p>
+
+            <h2>Booking an estimate visit</h2>
+            <p>The booking link opens Google Calendar's booking page. What you enter there is handled by Google.</p>
+
+            <h2>Fonts and hosting</h2>
+            <p>The site is hosted on Cloudflare and loads its fonts from Google Fonts. Like any website host, they see basic visit details such as your IP address. The site's own code sets no cookies, and there are no ad trackers.</p>
+
+            <h2>Questions or removal</h2>
+            <p>To ask about your information or have your quote request deleted, call or text <a href="tel:7814924278">781-492-4278</a> or email <a href="mailto:kilroykyle@gmail.com">kilroykyle@gmail.com</a>.</p>
+            <p class="updated">Last updated December 2026.</p>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <img src="/images/kilroy-logo-contracting-white-360.png" alt="Kilroy Electrical Contracting" class="footer-logo" width="360" height="206">
+        <p>&copy; 2026 Kilroy Electrical Contracting LLC. Licensed Electrician, Walpole, MA.</p>
+        <p>Licensed &amp; Insured &bull; Owner-Operated &bull; Walpole, MA</p>
+        <p>MA Master Electrician License 16488 A</p>
+    </footer>
+</body>
+</html>
