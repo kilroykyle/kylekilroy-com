@@ -158,6 +158,39 @@
             padding-bottom: 10px;
         }
         .partner-group:first-child { margin-top: 0; }
+        .partner-open-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 12px;
+        }
+        .partner-open {
+            padding: 14px 18px;
+            border: 1px dashed var(--border);
+            border-radius: var(--radius-lg);
+            background: #F7F7F5;
+        }
+        .partner-open-trade {
+            display: block;
+            font-size: 0.8125rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #5C5C5C;
+        }
+        .partner-open-note {
+            display: block;
+            margin-top: 2px;
+            font-size: 0.9375rem;
+            color: #5C5C5C;
+        }
+        @media (max-width: 640px) {
+            .partner-open-list { grid-template-columns: 1fr 1fr; gap: 10px; }
+            .partner-open { padding: 12px 14px; }
+            .partner-open-trade { font-size: 0.75rem; letter-spacing: 0.08em; }
+        }
         .partner-desc { grid-column: 1 / -1; color: var(--text-secondary); font-size: 1rem; max-width: 720px; }
         .partner-meta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 0.9375rem; color: #333; }
         .partner-meta strong { font-weight: 600; color: var(--black); }
@@ -314,6 +347,29 @@
                 </div>
             </article>
 
+            <ul class="partner-open-list" aria-label="Open spots in home repair and remodeling">
+                <li class="partner-open">
+                    <span class="partner-open-trade">Painting</span>
+                    <span class="partner-open-note">Not filled yet</span>
+                </li>
+                <li class="partner-open">
+                    <span class="partner-open-trade">Heating and Cooling</span>
+                    <span class="partner-open-note">Not filled yet</span>
+                </li>
+                <li class="partner-open">
+                    <span class="partner-open-trade">Tile</span>
+                    <span class="partner-open-note">Not filled yet</span>
+                </li>
+                <li class="partner-open">
+                    <span class="partner-open-trade">Drywall</span>
+                    <span class="partner-open-note">Not filled yet</span>
+                </li>
+                <li class="partner-open">
+                    <span class="partner-open-trade">Roofing</span>
+                    <span class="partner-open-note">Not filled yet</span>
+                </li>
+            </ul>
+
             <h2 class="partner-group">Property and moving</h2>
             <article class="partner">
                 <div>
@@ -345,6 +401,13 @@
                     <span><strong>Serves:</strong> Greater Boston</span>
                 </div>
             </article>
+
+            <ul class="partner-open-list" aria-label="Open spots in property and moving">
+                <li class="partner-open">
+                    <span class="partner-open-trade">Landscaping</span>
+                    <span class="partner-open-note">Not filled yet</span>
+                </li>
+            </ul>
 
             <h2 class="partner-group">Cars</h2>
             <article class="partner">
