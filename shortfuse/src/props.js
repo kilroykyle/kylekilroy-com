@@ -13,8 +13,10 @@ function print(p, w, ga) { let a = p[0], b = p[p.length - 1], best = 0; for (let
 
 /* ---------- places ---------- */
 const scene = {
-  studs(xs = [60, 195, 330], o = {}) { lath(o.sheath); if (o.run) o.run(); /* cable goes through the wood, never across the face of it */ lumber(195, 60, 26, R0() - L0(), 1); for (const x of xs) scene.stud(x, 84, H - 84); if (!o.nofloor) { lumber(195, H - 82, 26, R0() - L0(), 1); floor(H - 56); } },
+  studs(xs = [60, 195, 330], o = {}) { if (o.steel) bg('#bdb6a6', ''); else lath(o.sheath); if (o.run) o.run(); /* cable goes through the wood, never across the face of it */ if (o.steel) box(L0(), 60, R0() - L0(), 26, '#aab1b4', 0); else lumber(195, 60, 26, R0() - L0(), 1); for (const x of xs) (o.steel ? scene.steel : scene.stud)(x, 84, H - 84); if (!o.nofloor) { if (o.steel) box(L0(), H - 82, R0() - L0(), 26, '#aab1b4', 0); else lumber(195, H - 82, 26, R0() - L0(), 1); floor(H - 56); } },
   stud: lumber,
+  /* a steel stud: folded sheet metal, knockouts to pull through */
+  steel(x, y, h, w = 30) { const X = x - w / 2; g.fillStyle = 'rgba(10,8,6,.28)'; g.fillRect(X + w, y, 11, h); box(X, y, w, h, '#b4bbbe', 0); g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(X + 3, y, 4, h); g.fillStyle = 'rgba(20,24,28,.28)'; g.fillRect(X + w - 6, y, 6, h); for (let q = y + 70; q < y + h - 40; q += 150) { g.fillStyle = '#4a5155'; g.beginPath(); g.ellipse(x, q, w * .2, w * .5, 0, 0, T); g.fill(); } },
   wall(c = GYP, k = "") { bg(c, k); box(L0(), H - 80, R0() - L0(), 20, "#ece6d8", 2, 0); floor(H - 60); },
   cellar() { bg("#8b8f8c", "brick"); floor(H - 74, "#777b7a"); },
   slab(y = H - 74) { floor(y, CONC, 'rgba(22,24,26,.4)'); },

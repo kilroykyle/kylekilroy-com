@@ -14,8 +14,8 @@ body{display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(s
 button{font:inherit;font-weight:700;color:inherit;border:0;background:none;min-height:48px;padding:0 18px;cursor:pointer;touch-action:manipulation}
 button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 #v,#c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
-#top{display:flex;align-items:center;gap:12px;height:58px;flex:none;padding:0 10px 0 18px}
-#order{flex:1;margin:0;font-size:18px;line-height:1.15;font-weight:600;max-height:44px;overflow:hidden}
+#top{display:flex;align-items:center;gap:12px;height:62px;flex:none;padding:0 10px 0 18px}
+#say{flex:1}#order{margin:0;font-size:18px;line-height:1.1;font-weight:600;max-height:40px;overflow:hidden}#for{display:block;font-size:14px;line-height:1.15;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.night #for{color:#c9cdc9}
 .night #top{color:#f6f3ea}
 #marks{display:flex;gap:5px;flex:none}#marks i{width:12px;height:12px;border-radius:50%;background:#1b1e2226}#marks i.out{background:var(--red)}
 #quit{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;flex:none;display:grid;place-items:center;background:#1b1e2214}#quit svg{width:18px;height:18px;fill:currentColor}
@@ -35,7 +35,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 ol{list-style:none;margin:0;padding:0}li{padding:10px 0;border-top:1px solid #1b1e221c;display:grid}li b{font-size:19px}li span{color:var(--soft);line-height:1.25}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<header id="top"><p id="order" aria-live="polite"></p><span id="marks" role="img" hidden></span><button class="key" id="quit" aria-label="Pause"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="2" width="5" height="16" rx="2"/><rect x="12" y="2" width="5" height="16" rx="2"/></svg></button></header>
+<header id="top"><div id="say"><p id="order" aria-live="polite"></p><small id="for"></small></div><span id="marks" role="img" hidden></span><button class="key" id="quit" aria-label="Pause"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="2" width="5" height="16" rx="2"/><rect x="12" y="2" width="5" height="16" rx="2"/></svg></button></header>
 <main id="stage"><canvas id="c" aria-label="The building. Drag to turn it"></canvas>
 <section id="card"><div class="row"><button id="prev" aria-label="Previous building">&lsaquo;</button><div><h1 id="nm"></h1></div><button id="next" aria-label="Next building">&rsaquo;</button></div><p id="sb"></p><div id="rail"><div id="bar"></div></div><button class="go" id="go">Start</button><div id="dots" aria-hidden="true"></div></section>
 <section id="why" role="alert" hidden><p id="wt"></p></section>
@@ -53,14 +53,16 @@ ol{list-style:none;margin:0;padding:0}li{padding:10px 0;border-top:1px solid #1b
 <script src="src/turn.js"></script>
 <script src="src/rough.js"></script>
 <script src="src/sets.js"></script>
-<script src="src/slides.js"></script><script src="src/pulls.js"></script>
+<script src="src/slides.js"></script><script src="src/pulls.js"></script><script src="src/flat3d.js"></script>
 <script src="src/rooms.js"></script>
 <script src="src/jobs-house.js"></script>
 <script src="src/jobs-old.js"></script>
 <script src="src/jobs-commercial.js"></script><script src="src/jobs-power.js"></script>
 <script src="src/jobs-industrial.js"></script>
 <script src="src/jobs-start.js"></script>
+<script src="src/jobs-gaps.js"></script><script src="src/jobs-4over1.js"></script><script src="src/jobs-data.js"></script><script src="src/jobs-school.js"></script>
 <script src="src/lens.js"></script>
 <script src="src/lots.js"></script>
+<script src="src/lot-4over1.js"></script><script src="src/lot-data.js"></script><script src="src/lot-school.js"></script>
 <script src="src/show.js"></script>
 </body></html>
