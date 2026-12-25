@@ -23,6 +23,11 @@
   Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; upgrade-insecure-requests; script-src 'self' 'sha256-uD2nUSga/tdH2ySCYtH/CZrKlrjIfzlUuiCWJraPW2g='; connect-src 'self'; form-action 'none'; frame-src 'none'; frame-ancestors 'none'
   X-Robots-Tag: noindex, nofollow
 
+# Short Fuse, the game linked in the footer. Same policy as the rest of the site, kept out of search.
+# Files are copied from the kilroykyle/short-fuse repo (index.html and src/). Do not edit them here.
+/shortfuse/*
+  X-Robots-Tag: noindex, nofollow
+
 https://:project.pages.dev/*
   X-Robots-Tag: noindex
 

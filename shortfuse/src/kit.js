@@ -1,0 +1,40 @@
+'use strict';
+/* Moments that turn up on every kind of job: proving it dead, torquing a lug, reading a level, throwing a breaker.
+   Each K.name(options) returns a make(), the same as the plain verbs. back() paints the place. */
+const K = {};
+const mid = () => H * .5;
+K.prove = o => V.prove({ ...o, draw(s) { o.back(); g.save(); box(s.src.x - 40, s.src.y - 50, 80, 100, PAPER, 4); recept(s.src.x, s.src.y, .9); (o.thing || (() => { jbox(s.dead.x, s.dead.y, 100); wire([[s.dead.x - 20, s.dead.y + 40], [s.dead.x - 18, s.dead.y - 6]], INK, 9); wire([[s.dead.x + 20, s.dead.y + 40], [s.dead.x + 18, s.dead.y - 6]], PAPER, 9); }))(s.dead.x, s.dead.y); g.restore(); s.read(); } });
+/* a set screw lug and a wrench that clicks. o.lo to o.hi is the label's number, with a little room */
+K.torque = o => V.torque({ y: () => H * .42, ...o, draw(s) { o.back(); const y = H * .42; (o.thing || (() => { tube([[195, H * .84], [195, y + 60]], 40, o.wire || INK); box(140, y - 72, 110, 140, STEEL, 5); }))(195, y); screw(195, y, 32, s.a, { hex: 1 }); torqueWrench(195, y, s.a + .5); gauge(s, o, H - 96); } });
+K.pick = o => V.pick({ ...o, draw(s) { o.back(s); o.top && o.top(s); s.cards(); } });
+K.order = o => V.order({ ...o, draw(s) { o.back(s); o.top && o.top(s); s.cards(); } });
+/* swing it until the bubble is in the middle. s.v is degrees */
+K.level = o => V.dial({ axis: 'x', min: -14, max: 14, start: 10, lo: -1.2, hi: 1.2, len: 330, low: 'Other way', high: 'Other way', ...o, draw(s) { o.back(); at(195, H * .4, s.v * Math.PI / 180, 1, () => o.thing(0, 0)); const y = H - 112; box(60, y - 26, 270, 52, RUST, 4); box(135, y - 15, 120, 30, YEL, 3, 0); for (const q of [-17, 17]) line(195 + q, y - 14, 195 + q, y + 14, 3); ell(195 + clamp(-s.v * 5, -46, 46), y, 13, 10, PAPER, 2.5, 0); } });
+/* throw a big handle. lit: what comes on */
+K.throw = o => V.lever({ dir: 'up', len: 150, y: () => H * .66, ...o, draw(s, p) { o.back(p >= 1); const y = H * .66 - 75, up = (o.dir || 'up') === 'up', q = up ? p : 1 - p; box(110, y - 130, 170, 260, GRY, 5); box(130, y - 108, 130, 216, INK, 0, 0); txt(o.on || 'ON', 195, y - 84, 26, q > .9 ? AMB : DIM); txt(o.off || 'OFF', 195, y + 86, 26, q < .1 ? RED : DIM); box(160, y + 50 - q * 150, 70, 52, PAPER, 4); for (const i of [0, 1, 2]) line(172, y + 64 - q * 150 + i * 11, 218, y + 64 - q * 150 + i * 11, 3); o.label && tag(o.label, 195, y - 156, 22, o.red ? RED : PAPER, o.red ? PAPER : INK); } });
+/* lean on the megger while the needle climbs */
+K.meg = o => V.hold({ sec: 2.4, drain: 1.2, y: () => H * .62, snd: p => tone(120 + p * 120, .08, .1, 'triangle'), ...o, draw(s, p) { o.back(); o.thing && o.thing(195, H * .28, s); const x = 195, y = H * .62; tube([[x - 50, y - 50], [90, y - 120], [o.x0 ?? 120, H * .34]], 5, RED, 0); tube([[x + 50, y - 50], [300, y - 120], [o.x1 ?? 270, H * .34]], 5, INK, 0); box(x - 96, y - 62, 192, 150, YEL, 5); box(x - 80, y - 48, 160, 76, PAPER, 3, 0); txt(p >= 1 ? o.pass : Math.round((o.top || 500) * p * p) + ' M', x, y - 20, 36, INK, 'center', 1); txt(p < 1 ? Math.round(p * 60) + ' s' : 'megohms', x, y + 12, 17, INK, 'center', 1); disc(x, y + 60, 19, s.on ? AMB : RED, 4, 0); } });
+/* three readings, tap them in turn */
+K.volts = o => V.taps({ r: 60, pts: () => o.reads.map((q, i) => ({ x: 75 + i * 120, y: H * .7, l: q[0], v: q[1] })), hit: b => { b.on = 1; snd.click(); snd.note(cur.k); }, ...o, draw(s) { o.back(s.p >= 1); for (const b of s.pts) { dmm(b.x, b.y - 26, b.on ? b.v : '---', .92); tag(b.l, b.x, b.y + 62, 19); } } });
+/* pour, squirt or fill and let go on the line. s.p is the level */
+const caulkGun = (x, y, a = 0) => at(x, y, a, 1, () => { pg([[0, 0], [-6, -26], [6, -26]], PAPER, 3); box(-15, -120, 30, 94, RED, 3.5); box(-19, -132, 38, 14, STEEL, 3); line(0, -132, 0, -176, 7); pg([[14, -128], [40, -110], [34, -98], [14, -108]], STEEL, 3); });
+const torch = (x, y, a = 0) => at(x, y, a, 1, () => { pg([[0, 0], [-15, 34], [0, 60 + Math.sin(time * 40) * 6], [15, 34]], AMB, 3); pg([[0, 12], [-7, 34], [0, 48], [7, 34]], PAPER, 0, 0); line(0, 60, 0, 96, 9, STEEL); box(-20, 94, 40, 82, BLU, 4); });
+const coil = (x, y, c = INK, k = 1) => at(x, y, 0, k, () => { for (const r of [40, 29, 18]) { g.lineWidth = 15; g.strokeStyle = INK; g.beginPath(); g.arc(0, 0, r, 0, T); g.stroke(); g.lineWidth = 9; g.strokeStyle = c; g.beginPath(); g.arc(0, 0, r, 0, T); g.stroke(); } line(40, 0, 50, 34, 13); line(40, 0, 50, 34, 8, c); });
+const pickWire = (rows, o) => K.pick({ ...o, opts: rows.map(([l, c, ok, no, k]) => ({ l, ok, no, d: (x, y) => coil(x, y - 6, c, k || .9) })) });
+/* a run of cable or pipe with supports you tap on. draws the bad gaps after a miss */
+function gaps(s, w = 12) { if (s.end === 'lose') for (const [a, b] of s.bads()) { const p = s.X(a), q = s.X(b); line(...p, ...q, w, RED); const m = s.X((a + b) / 2); tag('Too far', m[0], m[1], 22, RED, PAPER); } }
+const lights = on => { if (on) { g.fillStyle = 'rgba(227,154,43,.3)'; g.fillRect(-OX, 0, W + 2 * OX, H); } };
+/* land wires on labelled screws. terms: { x, y (part of H), k, l, c, no }, items: { k, c, l } dealt along the bottom */
+K.wire = o => V.land({ r: 50, ...o, terms: () => o.terms.map(t => ({ ...t, y: H * t.y })), items: () => { const n = o.items.length, w = Math.min(110, 340 / n); return (o.keep ? o.items : shuffle(o.items.slice())).map((q, i) => ({ ...q, x: 195 + (i - (n - 1) / 2) * w, y: H * .79 })); }, draw(s) { o.back(s); o.top && o.top(s); for (const t of s.terms) { screw(t.x, t.y, o.dot || 18, t.x * .01, { c: t.c || STEEL }); if (t.l) tag(t.l, t.x + (t.lx || 0), t.y + (t.ly ?? -40), t.z || 20); } for (const w of s.items) { wire([[w.hx, H + 10], [w.hx, H * .88], [w.x, w.y + 28], [w.x, w.y]], w.c, o.w || 13); if (w.b) line(w.x, w.y + 8, w.x, w.y + 24, (o.w || 13) + 2, w.b); if (w.l && !w.on) tag(w.l, w.x, w.y + 46, 18); } } });
+/* push a thing home in one go. thing(p) is drawn moving, still() stays put behind, over() in front */
+K.shove = o => V.lever({ len: 150, ...o, draw(s, p) { o.back(p); const D = { down: [0, 1], up: [0, -1], left: [-1, 0], right: [1, 0] }[o.dir || 'up'], L = o.len || 150; o.still && o.still(p); at((fy(o.x) ?? 195) + D[0] * L * p, (fy(o.y) ?? H * .6) + D[1] * L * p, 0, 1, () => o.thing(p, s)); o.over && o.over(p); } });
+/* follow a line and leave something behind you */
+K.run = o => V.path({ w: 36, own: 1, ...o, draw(s, p) { o.back(s, p); g.save(); soft(s.pp); g.setLineDash([4, 11]); g.lineWidth = 4; g.strokeStyle = o.dash || PAPER; g.stroke(); g.restore(); if (s.i > 1) o.lay(s.pp.slice(0, s.i + 1), s); const t = s.tip(); (o.tool || ((x, y) => glove(x, y + 14, .85)))(...t, s); o.over && o.over(s, p); } });
+/* knock or snug a set of bolts, in order if you like */
+K.bolts = o => V.taps({ r: 44, ...o, pts: () => fy(o.at).map(([x, y, l]) => ({ x, y: H * y, l })), draw(s) { o.back(s); for (const [i, q] of s.pts.entries()) { const f = q.n / q.hits; (o.bolt || ((q, f) => { bolt(q.x, q.y, 17, f * 2.2 + i); }))(q, f, i, s); if (o.nums) txt(i + 1, q.x, q.y + 1, 20); if (f >= 1 && !o.nomark) line(q.x - 20, q.y + 20, q.x + 20, q.y - 20, 6, o.mark || YEL); } o.over && o.over(s); } });
+/* scrub, spray or wipe a patch */
+K.wipe = o => V.rub({ ...o, area: () => { const [x, y, w, h] = o.box; return { x, y: H * y, w, h: H * h }; }, draw(s) { o.back(s); o.dirt === false || s.dirt(o.dirt || DIM, o.z || 1.1); if (s.hot && P.down) o.tool ? o.tool(P.x, P.y, s) : at(P.x, P.y, -.3, 1, () => box(-34, -16, 68, 34, PAPER, 4)); o.over && o.over(s); } });
+/* sprung numbers: slide to a value shown in a big tag */
+K.set = o => V.dial({ len: 300, ...o, draw(s, p) { o.back(s, p); o.pic && o.pic(s, p); num((o.show || (v => Math.round(v)))(s.v), fy(o.at) ?? H - 88); } });
+const spray = (x, y) => { box(x + 10, y + 6, 60, 26, STEEL, 4); line(x + 60, y + 30, x + 84, y + 84, 12); for (let i = 0; i < 7; i++) disc(x - 8 - Math.random() * 46, y + rnd(-26, 40), 4, '#9cc4d2', 0, 0); };
+const wrench = (x, y, a = 0, k = 1) => at(x, y, a, k, () => { pg([[-22, -26], [-10, -30], [-8, -8], [8, -8], [10, -30], [22, -26], [22, 6], [10, 18], [10, 150], [-10, 150], [-10, 18], [-22, 6]], STEEL, 4); });
