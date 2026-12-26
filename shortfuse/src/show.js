@@ -23,7 +23,7 @@ function model(n, i, o = {}) { /* o: anim {part: 0..1}, lit, un: how far taken a
 }
 const rm = (l, r) => { const q = l.rooms[r]; return { ...q, m: q.m || (q.m = MINI.xf(q.x, q.y, q.z, { ry: q.ry || 0, rx: q.rx || 0 })) }; };
 const pose = (l, r, o) => { const q = rm(l, r); return { m: q.m, x: 0, y: -q.h / 2, w: q.w, h: q.h, z: .012, cx: .5, cy: .5, r: 9, ...o }; };
-function walls(l, i, skip, on = 0, close) { const seen = {}, out = []; if (close > .6) return out; bareAt(l, i); for (let q = Math.min(i, l.plan.length) - 1; q >= 0; q--) { const e = l.plan[q]; if (!e.job || seen[e.room]) continue; seen[e.room] = 1; if (e.room === skip || l.rooms[e.room].real) continue; const r = l.rooms[e.room], x = shot(e.job, e.k, r.w / r.h); out.push(pose(l, e.room, { a: x, b: x, on })); } return out; }
+function walls(l, i, skip, on = 0, close) { const spot = n => { const r = l.rooms[n]; return r ? [r.x, r.y, r.z, r.ry || 0].join() : n; }, seen = {}, out = [], no = skip && spot(skip); /* two names for one bay show only the newest job */ if (close > .6) return out; bareAt(l, i); for (let q = Math.min(i, l.plan.length) - 1; q >= 0; q--) { const e = l.plan[q]; if (!e.job) continue; const at = spot(e.room); if (seen[at]) continue; seen[at] = 1; if (at === no || l.rooms[e.room].real) continue; const r = l.rooms[e.room], x = shot(e.job, e.k, r.w / r.h); out.push(pose(l, e.room, { a: x, b: x, on })); } return out; }
 
 /* ---------- the camera ---------- */
 const cam = { t: [0, 0, 0], yaw: .5, pitch: .3, d: 60 }, lens = MINI.FOV || .42; const asp = () => (W + OX * 2) / H, tn = Math.tan(lens / 2);
