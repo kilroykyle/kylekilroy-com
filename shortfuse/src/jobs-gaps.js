@@ -52,7 +52,7 @@ Object.assign(ROUGH.K, {
     draw(p, S) { back(p, -8); p.box(0, -7, 0, 60, 2, 5, '#46525a', 'metal', { b: .2 }); const L = this.lit(S); this.xs.forEach((x, i) => { const on = L && i === S.q[S.i] || S.n[i] && S.st === 'done'; p.rod(x, -5, 0, .9, 4, '#d9a62e', 'metal', { b: .1 }); p.rod(x, -1, 0, .95, .8, '#2f6fd0', 'plain', { b: .1 }); p.box(x, 3.4, -4, 2.8, 3.4, 1.4, DK, 'plain', { b: .3 }); p.ball(x, 5.1, -3.1, .85, on ? '#ffb52e' : S.n[i] ? '#3f9a52' : '#4a3a24', on ? 'lamp' : 'plain', { e: on ? 2 : 0 }); }); if (S.st !== 'done') { p.push(S.x, 1.4 + Math.sin(time * 9) * .2, 1); p.box(0, 0, 0, 1.4, 7, .6, '#d4d8da', 'metal', { b: .2 }); p.box(0, -1, 0, 2.6, 1.8, .7, '#d4d8da', 'metal', { b: .4 }); p.pop(); } }, over(S) { num(`${Math.min(5, S.i)} of 5`); } },
 });
 const outside = k => { scene.wall('#5c7f8f'); for (let y = 90; y < H - 90; y += 34) line(L0(), y, R0(), y, 2, '#00000022'); box(40, H - 250, 130, 150, PAPER, 8); disc(105, H - 175, 52, '#c3c9cc', 4); for (let i = 0; i < 5; i++) { const a = i * T / 5 + (k > 5 ? time * 9 : 0); line(105, H - 175, 105 + Math.cos(a) * 46, H - 175 + Math.sin(a) * 46, 9, SLATE); } if (k > 3) { box(210, H * .36, 52, 78, STEEL, 5); line(236, H * .36 + 78, 160, H - 180, 9, SLATE); } if (k > 6) { box(300, H * .36, 52, 84, PAPER, 10); disc(326, H * .36 + 24, 7, k > 7 ? GRN : DIM, 2, 0); } };
-work('comfort', 'Heat pump and car charger', C, { who: 'Heat pump outside, a car charger on the wall, and a plug that can take the rain.', look: outside, end: 'Warm, charged and dry' }, [
+work('comfort', 'Heat pump and car charger', C, { who: 'Heat pump for upstairs, a car charger, and a plug that can take the rain.', look: outside, end: 'Warm, charged and dry' }, [
   st('Whip it in', 'Disconnect to the outside unit', 11, V.rough('gapDisc'), 'Where the tech can see it from the unit, and never hidden behind it.'),
   st('Match the numbers', 'Outside unit to the inside head', 14, V.rough('gapMini'), 'One cable, no splice, and the same number at both ends.'),
   st('Call for heat', 'Tap it up', 9, V.rough('gapHead'), 'Warm air out of a cold day. It moves heat instead of making it.'),
@@ -103,6 +103,13 @@ work('powerup', 'Weld power and wake up', 'Industrial', { who: 'New cell, dead c
   st('Locks off', 'Your own lock, and nobody else\'s', 11, V.rough('gapLocks'), 'Somebody is missing? Go and find them. You never cut a lock to save time.'),
   st('One fuse at a time', 'Look before the next one', 12, V.rough('gapFuse'), 'If something is wrong, only one thing smokes.'),
   st('Call out the eyes', 'Your partner waves a wrench', 15, V.rough('gapProx'), 'Every sensor gets proved with the program stopped.'),
+]);
+const bays = k => { scene.plant('#59625f'); line(L0(), 96, R0(), 96, 12, '#a4482f'); line(L0(), 60, R0(), 60, 8, '#a4482f'); for (let i = -1; i < 8; i++) line(i * 56, i % 2 ? 60 : 96, i * 56 + 56, i % 2 ? 96 : 60, 5, '#8d3c27'); if (k > 0) for (const x of [90, 195, 300]) { if (k > 3) glow(x, 190, 100, '#fff3cf'); line(x, 96, x, 140, 3, STEEL); pg([[x - 40, 164], [x + 40, 164], [x + 24, 138], [x - 24, 138]], '#33383b', 3); if (k > 3) rect(x - 34, 164, 68, 6, '#fff6dc'); } };
+work('highbay', 'High-bay lights', 'Industrial', { who: 'Twenty-odd feet up, and all of it before the machines land on the floor.', look: bays, end: 'Bright as day' }, [
+  st('Ride it up', 'Gate first, then up', 14, V.rough('facLift'), 'Feet on the deck, gate shut. Do it now, while the floor is still empty.'),
+  st('Hang the light', 'Clamp, bolt, hook, latch', 18, V.rough('schHang'), 'The clamp grabs the steel. The latch on the hook is what keeps it there.'),
+  st('Push and twist', 'Locking plug, then the guard', 15, V.rough('schLock'), 'A locking plug cannot shake loose, and everything in here shakes.'),
+  st('Lights on', 'Swipe up. Throw the breaker', 9, V.rough('on', { back: on => bays(on ? 4 : 3), poles: 1, label: 'HIGH BAYS' }), '277 volts, right off the 480 gear. No transformer needed for these.'),
 ]);
 function job1(id) { const j = JOBS.find(q => q.id === id); return k => j.look(Math.min(k + 2, 4)); }
 }
