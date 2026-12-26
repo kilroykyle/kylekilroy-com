@@ -3,6 +3,8 @@
    the camera goes into a room, the wall becomes the mini game, and what you did shows on the wall as it pulls back out. */
 {
 const KEY = 'short-fuse-4'; let mem = { at: {}, done: {}, sel: 0 }; try { mem = Object.assign(mem, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+/* the strip up top: Skip, and a list of every task to jump to. Set to false to take it all away */
+const SKIPS = true;
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) {} }; quiet = !!mem.quiet;
 const vc = MINI.cv; $('stage').insertBefore(vc, cv); cv.style.background = 'none';
 let mode = 'shelf', t = 0, run = null, held = false, sel = clamp(mem.sel | 0, 0, LOTS.length - 1), scroll = sel, spinY = -.5, spinV = 0, sizzle = 0, whyT = 0, night = 0, last = null, clunk = 0, drawnAt = 0;
@@ -53,11 +55,12 @@ const canvas2 = k => { const c = scrap[k] || (scrap[k] = document.createElement(
 const snap = k => { const c = canvas2(k); c.getContext('2d').drawImage(MINI.cv, 0, 0, c.width, c.height); c.getContext('2d').drawImage(cv, 0, 0); return c; };
 function shelf(n = sel) { mode = 'shelf'; t = 0; run = null; cur = null; held = false; from = null; bits = []; words = []; rings = []; $('why').hidden = $('sheet').hidden = true; $('card').hidden = false; marks(); order(NAME); card(n); }
 function card(n = sel) { sel = n; mem.sel = n; save(); const l = LOTS[n], i = at1(l), d = l.plan.slice(0, i).filter(q => q.parts).length; $('nm').textContent = l.name; $('sb').textContent = mem.done[l.id] ? 'Built. Want to do it again?' : d ? `${d} of ${l.tasks} done` : l.sub; $('bar').style.width = 100 * d / l.tasks + '%'; $('go').textContent = mem.done[l.id] ? 'Build it again' : i ? 'Keep going' : 'Start'; $('dots').innerHTML = LOTS.map((q, k) => `<i class="${k === n ? 'on' : mem.done[q.id] ? 'ok' : ''}"></i>`).join(''); $('prev').disabled = !n; $('next').disabled = n === LOTS.length - 1; }
-function start(id, i0) { wake(); const n = LOTS.findIndex(l => l.id === id), l = LOTS[n]; sel = n; scroll = n; if (mem.done[id] && i0 == null) { delete mem.done[id]; mem.at[id] = 0; save(); } const i = i0 ?? at1(l); run = { lot: l, n, i, bad: 0, did: 0, sp: 1, p: 0 }; $('card').hidden = true; marks(); from = { ...wide(l), ...{ yaw: ((spinY + Math.PI) % T + T) % T - Math.PI } }; to = wide(l); if (!i) { mode = 'apart'; t = 0; snd.whoosh(); order(l.sub); } else next(); }
+function start(id, i0, how) { wake(); const n = LOTS.findIndex(l => l.id === id), l = LOTS[n]; sel = n; scroll = n; if (mem.done[id] && i0 == null) { delete mem.done[id]; mem.at[id] = 0; save(); } const i = i0 ?? at1(l); run = { lot: l, n, i, bad: 0, did: 0, sp: 1, p: 0, ...how }; $('card').hidden = true; marks(); from = { ...wide(l), ...{ yaw: ((spinY + Math.PI) % T + T) % T - Math.PI } }; to = wide(l); if (!i) { mode = 'apart'; t = 0; snd.whoosh(); order(l.sub); } else next(); }
 const here = () => ({ t: cam.t.slice(), yaw: cam.yaw, pitch: cam.pitch, d: cam.d });
-function next() { const r = run, e = r.lot.plan[r.i]; t = 0; clunk = 0; P.down = false; bits = []; mem.at[r.lot.id] = r.i; save(); from = here(); marks(); if (!e) { mode = 'lit'; mem.done[r.lot.id] = 1; delete mem.at[r.lot.id]; save(); to = wide(r.lot, 1.05, .5, .2); snd.whoosh(); order(r.lot.name + ' is yours'); return; }
+const note1 = r => { (mem.spot = mem.spot || {})[r.lot.id] = r.i; if (!r.loose) mem.at[r.lot.id] = Math.max(r.floor || 0, r.i); };
+function next() { const r = run, e = r.lot.plan[r.i]; t = 0; clunk = 0; P.down = false; bits = []; note1(r); save(); from = here(); marks(); if (!e) { mode = 'lit'; if (!r.loose) { mem.done[r.lot.id] = 1; delete mem.at[r.lot.id]; } delete mem.spot[r.lot.id]; save(); to = wide(r.lot, 1.05, .5, .2); snd.whoosh(); order(r.lot.name + ' is yours'); return; }
   if (e.part) { mode = 'trade'; const o = r.lot.plan.slice(0, r.i).filter(q => q.part).length; to = wide(r.lot, 1, o % 2 ? .62 : -.5, .3); order(e.who + ' are up'.replace('are', /s$| and /.test(e.who) ? 'are' : 'is')); return; }
-  r.p = 0; r.same = last === e.room && r.did; r.what = LOTS.what(e); r.slow = r.shown === r.what[0] ? 0 : 1; r.shown = r.what[0]; last = e.room; mode = 'in'; to = face(r.lot, e.room, 1); const q = r.lot.rooms[e.room], w = q.w / q.h, pv = prev1(r.lot, r.i); bareAt(r.lot, r.i); r.a = shot(e.job, pv, w); r.pv = pv; snd.whoosh(); r.cover = null; ready(); order(e.parts[0].hint);
+  r.p = r.p0 || 0; r.p0 = 0; r.same = last === e.room && r.did; r.what = LOTS.what(e); r.slow = r.shown === r.what[0] ? 0 : 1; r.shown = r.what[0]; last = e.room; mode = 'in'; to = face(r.lot, e.room, 1); const q = r.lot.rooms[e.room], w = q.w / q.h, pv = prev1(r.lot, r.i); bareAt(r.lot, r.i); r.a = shot(e.job, pv, w); r.pv = pv; snd.whoosh(); r.cover = null; ready(); order(e.parts[r.p].hint);
 }
 /* how much of this job is on the wall before this task */
 const prev1 = (l, i) => { const e = l.plan[i]; for (let q = i - 1; q >= 0; q--) if (l.plan[q].job === e.job) return l.plan[q].k; return 0; };
@@ -75,6 +78,7 @@ function onWall(l, r) { const q = l.rooms[r], m = rm(l, r).m, h2 = Math.min(q.h,
 function cover(c, R, a) { if (a <= 0 || !c) return; g.save(); g.globalAlpha = clamp(a, 0, 1); g.translate(R.x, R.y); g.rotate(R.r); g.drawImage(c, -R.w / 2, -R.h / 2, R.w, R.h); g.restore(); g.globalAlpha = 1; }
 
 function frame(dt) {
+  if (SKIPS) label();
   time += dt; g.setTransform(cv.k, 0, 0, cv.k, OX * cv.k, 0); if (mode !== 'play' || !cur || !cur.v3) g.clearRect(-OX, 0, W + OX * 2, H); g.save(); if (shake > .3 && !held) { g.translate(rnd(-shake, shake), rnd(-shake, shake)); shake *= .86; } const h = held ? 0 : dt, r = run; t += h; night += ((mode === 'lit' && t > .9 ? 1 : 0) - night) * (1 - Math.exp(-dt * 2.6));
   if (mode !== 'play') chip();
   if (mode === 'shelf') {
@@ -118,7 +122,19 @@ document.addEventListener('visibilitychange', () => { if (document.hidden && mod
 $('quit').onclick = () => mode === 'shelf' ? sound(1) : pause(); $('stop').onclick = () => shelf(run ? run.n : sel); $('on2').onclick = () => { held = false; $('sheet').hidden = true; wake(); }; $('go').onclick = () => { snd.click(); start(LOTS[sel].id); };
 $('prev').onclick = () => { wake(); snd.whoosh(); card(Math.max(0, sel - 1)); }; $('next').onclick = () => { wake(); snd.whoosh(); card(Math.min(LOTS.length - 1, sel + 1)); };
 const sound = f => { if (f) { quiet = !quiet; mem.quiet = quiet; save(); wake(); if (vol) vol.gain.value = quiet ? 0 : 1; } $('snd').textContent = quiet ? 'Sound is off' : 'Sound is on'; }; sound(); $('snd').onclick = () => sound(1);
-addEventListener('keydown', e => { if (e.key === 'Escape') held ? $('on2').click() : pause(); else if (mode === 'shelf' && e.key === 'ArrowRight') $('next').click(); else if (mode === 'shelf' && e.key === 'ArrowLeft') $('prev').click(); else if ((e.key === 'Enter' || e.key === ' ') && !held && e.target === document.body) mode === 'shelf' ? $('go').click() : hurry(); });
+addEventListener('keydown', e => { if (e.key === 'Escape') !$('list').hidden ? unlist() : held ? $('on2').click() : pause(); else if (mode === 'shelf' && e.key === 'ArrowRight') $('next').click(); else if (mode === 'shelf' && e.key === 'ArrowLeft') $('prev').click(); else if ((e.key === 'Enter' || e.key === ' ') && !held && e.target === document.body) mode === 'shelf' ? $('go').click() : hurry(); });
+
+/* ---------- Skip and the list ---------- */
+let named = '', oops = '';
+const nth = (l, i) => l.plan.slice(0, i + 1).filter(q => q.parts).length;
+function label() { const r = run, l = r ? r.lot : LOTS[sel], e = r && l.plan[r.i]; let s = l.name; if (e && e.parts) s = `${l.name} ${nth(l, r.i)} of ${l.tasks}. ${e.name}${e.parts[r.p].cmd === e.name ? '' : ': ' + e.parts[r.p].cmd}`; else if (e) s = `${l.name}. ${e.name}`; if (oops) s = oops + '. ' + s; if (s !== named) { $('tn').textContent = named = s; $('skip').hidden = !r; } $('skip').disabled = held; }
+/* the building is drawn from how far down the plan you are, so moving down the plan is the same as having done the work */
+function skip() { const r = run; if (!r || held) return; wake(); snd.click(); pid = null; oops = ''; if (mode === 'lit') { t = 7; return; } const e = r.lot.plan[r.i]; $('why').hidden = true; r.told = 0; r.bad = 0; r.wipe = r.cover = null; words = []; rings = []; if (mode !== 'apart' && e.parts) { if (mode !== 'out' && r.p < e.parts.length - 1) r.p0 = r.p + 1; else { r.i++; if (mode !== 'out') r.did++; } } while (r.lot.plan[r.i] && !r.lot.plan[r.i].parts) r.i++; cur = null; next(); }
+/* a jump is a look around. It never moves your saved place back, and jumping ahead does not count as building what is in between */
+function jump(n, i, p) { const l = LOTS[n], was = mem.done[l.id] ? 1e9 : mem.at[l.id] || 0; unlist(); shelf(n); last = null; oops = ''; start(l.id, i, { p0: p, did: nth(l, i) - 1, floor: was, loose: was === 1e9 || l.plan.slice(was, i).some(q => q.parts) }); }
+function unlist() { $('list').hidden = true; held = false; wake(); }
+function list() { if (held) return; held = true; P.down = false; if (cur && cur.up && !cur.end) cur.up(P.x, P.y); const n = run ? run.n : sel, l = LOTS[n], z = mem.spot && mem.spot[l.id], i = run ? run.i : z ?? at1(l), box = $('tl'); $('th').textContent = l.name; box.innerHTML = ''; let now = null; l.plan.forEach((e, k) => { if (e.parts) e.parts.forEach((d, p) => { const b = document.createElement('button'), s = document.createElement('small'); b.textContent = `${nth(l, k)}. ${e.name}`; if (d.cmd !== e.name) { s.textContent = d.cmd; b.append(s); } if (!now && (k > i || k === i && p >= (run ? run.p : 0))) { now = b; b.className = 'now'; } b.onclick = () => jump(n, k, p); box.append(b); }); }); $('list').hidden = false; if (now) box.scrollTop = now.offsetTop - box.offsetTop - box.clientHeight / 2; }
+$('test').hidden = !SKIPS; $('skip').onclick = skip; $('tasks').onclick = () => $('list').hidden ? list() : unlist(); $('tx').onclick = unlist;
 
 /* the phone took the graphics away and gave them back: every picture and model on the card is gone, so make them again */
 MINI.back = () => { shots.clear(); for (const k of kits) if (k) k.key = null; freshen(1); if (run && run.a) { const e = run.lot.plan[run.i]; if (e && e.job) { bareAt(run.lot, run.i); const q = run.lot.rooms[e.room], w = q.w / q.h; run.a = shot(e.job, run.pv, w); if (run.b) run.b = shot(e.job, e.k, w); } } };
@@ -127,8 +143,8 @@ const G0 = g; let goneT = 0, slips = 0;
 /* one bad frame never stops the game. If a task keeps failing it starts over, and if the graphics never come back the page reloads at the same spot */
 function safe(dt) {
   if (MINI.lost) { G0.setTransform(1, 0, 0, 1, 0, 0); if ((goneT += dt) > 4) { goneT = -1e9; save(); location.reload(); } return; } goneT = 0;
-  try { frame(dt); slips = 0; } catch (x) { console.error(x); g = G0; g.reset ? g.reset() : g.setTransform(1, 0, 0, 1, 0, 0); if (++slips === 20 && run) { freshen(1); next(); } else if (slips > 60) { slips = 0; shelf(sel); } }
+  try { frame(dt); slips = 0; } catch (x) { console.error(x); oops = 'Error: ' + (x.message || x); g = G0; g.reset ? g.reset() : g.setTransform(1, 0, 0, 1, 0, 0); if (++slips === 20 && run) { freshen(1); next(); } else if (slips > 60) { slips = 0; shelf(sel); } }
 }
 refit(); if (!MINI.ok) { $('order').textContent = 'This phone\'s browser cannot draw the buildings. Update it and come back.'; $('card').hidden = true; } else { shelf(); let was = performance.now(); const loop = now => { requestAnimationFrame(loop); const dt = Math.min(.05, (now - was) / 1000); was = now; if (cv.width && !window.autoplay) safe(dt); }; requestAnimationFrame(loop); }
-window.shortFuse = { start, frame, safe, shelf, get run() { return run; }, get mode() { return mode; }, get t() { return t; }, get mem() { return mem; }, get cam() { return cam; } };
+window.shortFuse = { start, skip, jump, frame, safe, shelf, get run() { return run; }, get mode() { return mode; }, get t() { return t; }, get mem() { return mem; }, get cam() { return cam; } };
 }

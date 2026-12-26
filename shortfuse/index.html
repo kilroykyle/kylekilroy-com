@@ -33,13 +33,17 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 #sheet>div{background:#f8f7f3;border-radius:26px 26px 0 0;padding:24px 20px;width:100%;max-width:460px;max-height:86%;overflow-y:auto;-webkit-overflow-scrolling:touch;display:grid;gap:14px;animation:up .3s cubic-bezier(.2,1,.4,1)}
 #sheet h2{margin:0;font-size:30px;line-height:1.05}#sheet p{margin:0;color:var(--soft);font-size:16px}.two{display:flex;gap:10px}.two button{flex:1;background:#1b1e2212;border-radius:14px;min-height:52px}
 ol{list-style:none;margin:0;padding:0}li{padding:10px 0;border-top:1px solid #1b1e221c;display:grid}li b{font-size:19px}li span{color:var(--soft);line-height:1.25}
+#test{flex:none;display:flex;align-items:center;gap:8px;padding:2px 10px 2px 18px;background:#1b1e22;color:#f6f3ea}#tn{flex:1;font-size:15px;line-height:1.15;font-weight:600;max-height:36px;overflow:hidden}#test button{min-height:40px;padding:0 14px;border-radius:12px;background:#f6f3ea22;font-size:16px}#test #skip{background:var(--sun);color:var(--ink)}#test button:disabled{opacity:.35}
+#list{position:absolute;inset:0;z-index:4;background:#f8f7f3;display:flex;flex-direction:column;gap:10px;padding:14px 16px 0}#list h2{margin:0;font-size:26px;line-height:1.05}#tl{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}#tl button{display:block;width:100%;text-align:left;padding:8px 10px;border-top:1px solid #1b1e221c;font-size:18px;line-height:1.2}#tl small{display:block;font-size:14px;font-weight:500;color:var(--soft)}#tl .now{background:var(--sun);border-radius:12px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
+<nav id="test" hidden><span id="tn"></span><button id="tasks">All tasks</button><button id="skip">Skip</button></nav>
 <header id="top"><div id="say"><p id="order" aria-live="polite"></p><small id="for"></small></div><span id="marks" role="img" hidden></span><button class="key" id="quit" aria-label="Pause"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="2" width="5" height="16" rx="2"/><rect x="12" y="2" width="5" height="16" rx="2"/></svg></button></header>
 <main id="stage"><canvas id="c" aria-label="The building. Drag to turn it"></canvas>
 <section id="card"><div class="row"><button id="prev" aria-label="Previous building">&lsaquo;</button><div><h1 id="nm"></h1></div><button id="next" aria-label="Next building">&rsaquo;</button></div><p id="sb"></p><div id="rail"><div id="bar"></div></div><button class="go" id="go">Start</button><div id="dots" aria-hidden="true"></div></section>
 <section id="why" role="alert" hidden><p id="wt"></p></section>
-<section id="sheet" hidden><div><h2 id="ot"></h2><button class="go" id="on2">Back to work</button><div class="two"><button id="snd"></button><button id="stop">Pick a building</button></div><ol id="ol"></ol><p>Numbers follow the 2026 code Massachusetts uses, as best it could be checked. It is a game. The code book, the label and your inspector win every argument.</p></div></section></main>
+<section id="sheet" hidden><div><h2 id="ot"></h2><button class="go" id="on2">Back to work</button><div class="two"><button id="snd"></button><button id="stop">Pick a building</button></div><ol id="ol"></ol><p>Numbers follow the 2026 code Massachusetts uses, as best it could be checked. It is a game. The code book, the label and your inspector win every argument.</p></div></section>
+<section id="list" hidden><h2 id="th"></h2><div class="two"><button id="tx">Close</button></div><div id="tl"></div></section></main>
 <script src="src/core.js"></script>
 <script src="src/paint.js"></script>
 <script src="src/props.js"></script>
