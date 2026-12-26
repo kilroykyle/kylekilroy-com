@@ -5,6 +5,8 @@
 const KEY = 'short-fuse-4'; let mem = { at: {}, done: {}, sel: 0 }; try { mem = Object.assign(mem, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
 /* the strip up top: Skip, and a list of every task to jump to. Set to false to take it all away */
 const SKIPS = true;
+/* a saved place is a line number in the plan. When lines go into the middle of a plan, move the old places along: [building, old line, how many went in before it] */
+const MOVED = [['tower', 44, 2], ['tower', 1, 1], ['auto', 7, 3]]; if (!mem.v) { for (const q of [mem.at, mem.spot || {}]) for (const [id, i, n] of MOVED) if (q[id] >= i) q[id] += n; mem.v = 1; }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) {} }; quiet = !!mem.quiet;
 const vc = MINI.cv; $('stage').insertBefore(vc, cv); cv.style.background = 'none';
 let mode = 'shelf', t = 0, run = null, held = false, sel = clamp(mem.sel | 0, 0, LOTS.length - 1), scroll = sel, spinY = -.5, spinV = 0, sizzle = 0, whyT = 0, night = 0, last = null, clunk = 0, drawnAt = 0;
@@ -32,7 +34,7 @@ const cam = { t: [0, 0, 0], yaw: .5, pitch: .3, d: 60 }, lens = MINI.FOV || .42;
 const wide = (l, k = 1, yaw = .42, pitch = .24) => ({ t: [0, l.mid, 0], yaw, pitch, d: Math.max(l.size[1] / 2 / tn, l.size[0] / 2 / (tn * asp())) * k });
 const face = (l, r, k) => { const q = l.rooms[r], z = Math.min(q.h, q.w / asp()) / 2 / tn; return { t: [q.x, q.y, q.z], yaw: q.ry || 0, pitch: q.rx ? .62 - 0 + (Math.PI / 2 - .62 - (-q.rx)) + .33 : 0, d: z * k }; };
 const mixc = (a, b, q) => ({ t: a.t.map((v, i) => mix(v, b.t[i], q)), yaw: mix(a.yaw, b.yaw, q), pitch: mix(a.pitch, b.pitch, q), d: Math.exp(mix(Math.log(a.d), Math.log(b.d), q)) });
-const mid1 = (l, r) => { const q = l.rooms[r], w = wide(l), f = face(l, r, 1); if (q.real) return mixc({ ...f, yaw: f.yaw + (q.ry ? -.28 : .26), pitch: f.pitch + .1 }, w, .62); return { t: [q.x * .9, q.y + .12, q.z + 1.2], yaw: q.x > .5 ? -.17 : q.x < -.5 ? .17 : .12, pitch: .035, d: mix(f.d, w.d, .3) }; };
+const mid1 = (l, r) => { const q = l.rooms[r], w = wide(l), f = face(l, r, 1); if (q.real) return mixc({ ...f, yaw: f.yaw + (q.ry ? -.28 : .26), pitch: f.pitch + .1 }, w, q.far || .62); return { t: [q.x * .9, q.y + .12, q.z + 1.2], yaw: q.x > .5 ? -.17 : q.x < -.5 ? .17 : .12, pitch: .035, d: mix(f.d, w.d, .3) }; };
 let from = null, to = null;
 const DAY = ['#dfe5e6', '#aebbc0'], DUSK = ['#2a3350', '#5a4a5e'], blend = (a, b, q) => { const A = rgb(a), B = rgb(b); return '#' + [0, 1, 2].map(i => Math.round(mix(A[i], B[i], q)).toString(16).padStart(2, '0')).join(''); }; let skyWas = '';
 function scene3(items, pics, o = {}) { const n1 = Math.round(night * 24) / 24, bk = [blend(DAY[0], DUSK[0], n1), blend(DAY[1], DUSK[1], n1)]; if (bk[0] !== skyWas) { skyWas = bk[0]; document.body.style.background = skyWas; document.body.classList.toggle('night', night > .5); } MINI.render({ cam, sun: .62 + (o.sun || 0), sunUp: mix(.86, .5, night), night, items, pics, R: o.R || 13, mid: [0, 1.4, 0], back: bk, focus: cam.d - 1.5, deep: Math.max(5, cam.d * .3), blur: .011, shd: [.5, .24, .42, .075], ao: [.34, .5], ...o }); drawnAt = time; }
