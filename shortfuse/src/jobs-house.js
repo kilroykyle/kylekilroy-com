@@ -133,7 +133,7 @@ work('boiler', 'Wire an oil boiler', C, { who: 'New boiler, January, everybody i
 
 const roof = k => { scene.roof(); glow(330, 66, 20, AMB); for (const y of [H * .42, H * .7]) { if (k > 6) pipe(30, y, 360, y, 12, STEEL); if (k > 3) for (const x of [70, 195, 320]) { box(x - 20, y - 4, 40, 40, GRY, 3); disc(x, y, 8, STEEL, 3); } } if (k > 8) for (let i = 0; i < 3; i++) { const x = 36 + i * 108; box(x, H * .36, 100, H * .4, '#26384a', 5); for (let q = 1; q < 3; q++) line(x + q * 33, H * .36, x + q * 33, H * .76, 2, STEEL); for (let q = 1; q < 5; q++) line(x, H * .36 + q * H * .08, x + 100, H * .36 + q * H * .08, 2, STEEL); if (k > 11) pg([[x + 12, H * .36 + 12], [x + 40, H * .36 + 12], [x + 18, H * .5]], 'rgba(232,224,203,.6)', 0, 0); } };
 work('solar', 'Rooftop solar', C, { who: 'Twenty-six panels, a 200 amp panel and one very hot roof.', look: roof, end: 'Making power' }, [
-  st('Find the rafter', 'Slide along and tap. Solid is loud', 12, V.rough('dialRafter'), 'Snap your rows, then find wood. A lag in plain plywood is just a leak.'),
+  st('Find the rafter', 'Slide along. Hollow goes tock, solid goes thunk', 12, V.rough('dialRafter'), 'Snap your rows, then find wood. A lag in plain plywood is just a leak.'),
   st('Break the seal', 'Slide the flat bar under, nice and easy', 14, V.rough('traceSeal'), 'Pull any nail in the way and seal the hole it leaves.'),
   st('Tuck the flashing', 'Push it up under the third course', 12, V.rough('pushFlash'), 'The top edge goes under the third course up. Water runs over it, never behind.'),
   st('Drill the pilot', 'Flashing off, straight down, stay centered', 12, V.rough('steadyPilot'), 'Take the flashing out first. Drill through it and you made it a strainer.'),

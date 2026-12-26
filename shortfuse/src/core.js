@@ -12,6 +12,7 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), hyp = Math.hypot, mix = 
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = int(0, i); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
 const cv = $('c');
+const NAME = 'Little Big Jobs'; /* the game's name on screen. The page title in index.html is the only other place */
 let g = cv.getContext('2d'), S = 1, H = 600, OX = 0, time = 0;
 function fit() {
   const r = cv.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2.5);
@@ -34,11 +35,11 @@ function wake() {
   if (ac && ac.state !== 'running') ac.resume().catch(() => {});
 }
 /* not everybody talks at once: small sounds wait their turn, big ones get through, and nothing goes past ten voices */
-let voices = [], ration = 6, rationT = 0;
+let voices = [], ration = 4, rationT = 0;
 function admit(v, dur, at) {
   if (!ac || ac.state !== 'running') return false;
-  const t = ac.currentTime; ration = Math.min(6, ration + Math.max(0, t - rationT) * 16); rationT = t; voices = voices.filter(e => e > t);
-  if (voices.length >= 10 || v < .3 && !at && (voices.length >= 6 || ration < 1)) return false;
+  const t = ac.currentTime; ration = Math.min(4, ration + Math.max(0, t - rationT) * 9); rationT = t; voices = voices.filter(e => e > t);
+  if (voices.length >= (at ? 10 : 8) || v < .3 && !at && (voices.length >= 4 || ration < 1)) return false;
   if (!at) ration = Math.max(0, ration - 1); voices.push(t + at + dur); return true;
 }
 function burst(f, q, dur, v, type = 'bandpass', at = 0) {
@@ -72,7 +73,7 @@ const snd = {
   bell() { mallet(1175, .16); mallet(1568, .14, .06); },
   note(i) { mallet(392 * 2 ** ([0, 2, 4, 7, 9, 12][i % 6] / 12), .34); },
   zap() { for (let i = 0; i < 4; i++) burst(rnd(1500, 4000), 2, .03, .35, 'bandpass', i * .04); tone(130, .28, .4, 'triangle', 55); buzz([30, 20, 50]); },
-  win() { [523, 659, 784, 1047].forEach((f, i) => mallet(f, .26, i * .06)); mallet(1568, .12, .26); buzz([10, 30, 20]); },
+  win() { [523, 659, 784, 1047].forEach((f, i) => mallet(f, .26, .005 + i * .06)); mallet(1568, .12, .26); buzz([10, 30, 20]); },
   lose() { [330, 262].forEach((f, i) => tone(f, .3, .26, 'triangle', f * .96, i * .15)); },
 };
 /* a light pulse under the work. It speeds up with you in a storm */

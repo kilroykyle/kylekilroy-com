@@ -17,7 +17,7 @@ const TASKS = {
   knob: 'Trace it:0,1,2|Find the 1974 job:3,4|Fish the new one:5,6|Pull the old one:7,8,9|Seal it up:10,11',
   stop: 'Stop:0,1|Know your limit:2,3|Drill in foam:4,5,6|Stay out:7,8', abate: 'Seal the room:0,1,2|Pull it negative:3,4,5|Suit up:6|Bag it wet:7,8,9|Come out clean:10,11',
   bed: 'Two of everything:0,1|Cut the armor:bx.1,bx.2,bx.3,bx.6,=2|Both grounds:2|The red one:hplug|Fill the wall:3,4,5|Kill the street:6',
-  comfort: 'Heat pump:0,1|Car charger:3,4|Heat and charge:2,5|Sleeve the wall:6,=0|Outside plug:7,=5', fan: 'Hang the bath fan:0,1|Paper test:2', lowv: 'Low voltage last:0', backup: 'Power goes out:0', threeline: 'Set the meters:0,=2|Feed the flat:2,=0|Light the hall:3|Sort the circuits:1,=5', firepump: 'Fire pump:0,1', iso: 'No white in here:0|Fault it:1', slab: 'Stub it up:0',
+  comfort: 'Heat pump:0,1|Car charger:3,4|Heat and charge:2,5|Sleeve the wall:6,=0|Outside plug:7,=0', fan: 'Hang the bath fan:0,1|Paper test:2', lowv: 'Low voltage last:0', backup: 'Power goes out:0', threeline: 'Set the meters:0,=2|Feed the flat:2,=0|Light the hall:3|Sort the circuits:1,=5', firepump: 'Fire pump:0,1', iso: 'No white in here:0|Fault it:1', slab: 'Stub it up:0',
   highbay: 'Hang the high bays:0,1,2|High bays on:3', powerup: 'Balance the guns:0,=0|Wake the cell:1,2,=1|Call out the eyes:3,=2',
   genset: 'Let it shake:0,1|Call the engine:2,3|Same way round:4|Full load:5',
   mi: 'Square it up:0,1,2|Peel the copper:3,4,5|Dry it out:6,7|Seal the end:8,9,10|Meg it:11', firealarm: 'Its own circuit:1|Red cable:2,3|In and out:4,5|Heads on:6,7|Test it all:0,8,9,10',

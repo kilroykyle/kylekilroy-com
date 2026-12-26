@@ -14,7 +14,7 @@ work('bx', 'BX and MC', C, { who: 'Old armored cable feeds the hall. New box, ne
   st('The skinny strip', 'That little aluminum bond strip in the BX', 12, V.rough('pickStrip'), 'Fold it back over the armor or snip it. The connector does the rest.'),
   st('Snug the locknut', 'Clockwise till it bites', 14, V.turn('lock'), 'Seat the connector, then the locknut. Check which armor it is listed for.'),
   st('Strap it', 'AC: a foot from the box, then every 4-1/2', 14, V.rough('strapAc'), 'AC every 4-1/2 ft, MC every 6. Both a foot from the box.'),
-  st('Land the green', 'This run is MC. Its armor is not enough by itself', 14, V.rough('landGreen'), 'Ordinary MC needs its green landed on the box and the device.'),
+  st('Land the green', 'This cable has a green in it. It gets landed', 14, V.rough('landGreen'), 'Ordinary MC needs its green landed on the box and the device.'),
   st('Old, old BX', 'No bond strip in it at all. Is the armor a ground?', 12, V.rough('pickOldBx'), 'No strip, no ground. Pull a new one before you hang a three-prong plug on it.'),
 ]);
 
@@ -38,7 +38,7 @@ work('knob', 'Pull the knob and tube', C, { who: 'A 1910 two-family. The insulat
 const cellarA = k => { scene.cellar(); const y = 130; if (k < 9) { tube([[L0(), y], [R0(), y]], 46, '#d9d5c6'); for (let x = -10; x < 400; x += 46) line(x, y - 22, x + 4, y + 22, 3, '#8d8875'); pg([[250, y + 14], [282, y + 20], [274, y + 44], [256, y + 36]], '#d9d5c6', 3); } pipe(L0(), 210, R0(), 210, 14, CU); box(L0() - 6, 236, R0() - L0() + 12, 28, WOOD, 3, 0); romex([[L0(), 250], [160, 246], [R0(), 254]], 12, 12); };
 const stopTape = (y, s = 'ASBESTOS  DO NOT ENTER') => { at(195, y, -.03, 1, () => { box(-240, -18, 480, 36, YEL, 4); txt(s, 0, 2, 25); }); };
 work('stop', 'Asbestos: stop', C, { who: 'A simple cellar circuit, right past that white pipe wrap.', end: 'Everybody breathing', look(k) { cellarA(0); if (k > 0) stopTape(H * .55); } }, [
-  st('What stops the job?', 'One thing down here. Tap it', 12, V.rough('spotAsb'), 'White pipe wrap, 9 in floor tile, gray pebbly attic fill. Treat it as asbestos.'),
+  st('What stops the job?', 'One thing down here. Tag it', 12, V.rough('spotAsb'), 'White pipe wrap, 9 in floor tile, gray pebbly attic fill. Treat it as asbestos.'),
   st('Hands off it', 'Wait for a certified inspector', 8, V.rough('waitSurvey'), 'Not yours to sample, bag or sweep. A survey comes before the work.'),
   st('How big is it?', 'Which one could you do, with the training?', 12, V.rough('pickSmall'), 'Mass. lets trained trades do small jobs. Past that it is a licensed contractor.'),
   st('Which card?', 'For work that might disturb it', 12, V.rough('pickCard'), 'No card? Reroute the pipe or wait. Both are cheaper than a cleanup.'),

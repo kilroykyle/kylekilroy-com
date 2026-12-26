@@ -38,7 +38,7 @@ const MADE = {}; /* which colour is made of what. props.js fills it in */
 const stills = new Map(); let stillPx = 0;
 function still(key, x, y, w, h, draw) {
   const m = g.getTransform(), k = clamp(hyp(m.a, m.b) * (typeof LENS !== 'undefined' && LENS.in ? 1.2 / LENS.in : 1), .4, 3), id = key + '|' + k.toFixed(2) + '|' + Math.round(w) + '|' + Math.round(h); let c = stills.get(id);
-  if (!c) { c = document.createElement('canvas'); c.width = Math.ceil(w * k); c.height = Math.ceil(h * k); const keep = g; g = c.getContext('2d'); g.setTransform(k, 0, 0, k, -x * k, -y * k); try { draw(k); } finally { g = keep; } stillPx += c.width * c.height; while (stillPx > 14e6 && stills.size) { const [q, o] = stills.entries().next().value; stillPx -= o.width * o.height; stills.delete(q); o.width = 0; } } else stills.delete(id);
+  if (!c) { c = document.createElement('canvas'); c.width = Math.ceil(w * k); c.height = Math.ceil(h * k); const keep = g; g = c.getContext('2d'); g.setTransform(k, 0, 0, k, -x * k, -y * k); try { draw(k); } finally { g = keep; } stillPx += c.width * c.height; while (stillPx > 7e6 && stills.size) { const [q, o] = stills.entries().next().value; stillPx -= o.width * o.height; stills.delete(q); o.width = 0; } } else stills.delete(id);
   stills.set(id, c); g.drawImage(c, x, y, w, h);
 }
 

@@ -132,9 +132,7 @@ Object.assign(ROUGH.K, {
 
 /* ---------- the jobs ---------- */
 const C = 'Data center', yard = k => { scene.dirt(150); if (k > 2) for (const [x, c] of [[90, A1], [300, B1]]) for (let i = 0; i < 3; i++) disc(x - 26 + i * 26, H * .6, 11, c, 4); };
-const insp = V.wait({ sec: 2.8, touch: 'He was not done looking. Now the walls wait.', draw(s, p) { look.power(2, 2); person(mix(-40, 215, Math.min(1, p * 1.6)), H - 60, .8, { hair: 'bald', glass: 1, look: p > .5 ? 1 : 0, coat: SLATE }); } });
-/* the inspector stands in front of one picture of the room, drawn once */
-const once = {}, look = { power: (k, u) => { if (cur && cur.verb === 'wait' && g.canvas === cv) { const c = once.p || (once.p = document.createElement('canvas')); if (!c.done || c.w !== H) { c.width = 780; c.height = Math.round(780 * H / (W + OX * 2)); const g0 = g; g = c.getContext('2d'); const q = 780 / (W + OX * 2); g.setTransform(q, 0, 0, q, OX * q, 0); try { still(p => power(p, k, u), ROOM); } finally { g = g0; } c.done = 1; c.w = H; } g.drawImage(c, -OX, 0, W + OX * 2, H); return; } still(p => power(p, k, u), ROOM); }, batt: k => still(p => batts(p, k), { t: [.6, 5, 0], yaw: .16, pitch: .14, d: 40 }) };
+const look = { power: (k, u) => { still(p => power(p, k, u), ROOM); }, batt: k => still(p => batts(p, k), { t: [.6, 5, 0], yaw: .16, pitch: .14, d: 40 }) };
 work('dcway', 'Two ways in', C, { who: 'Two of everything, so any one thing can die and nobody notices.', look: yard, end: 'Both sides are in' }, [
   st('Read the one-line', 'Follow side A from the street to the rack', 14, V.rough('dcline'), 'Side B is the same again. They only meet inside the rack.'),
   st('Bring in side B', 'Side A is in the ground. Where does B go?', 13, V.rough('dcroute'), 'Two routes that never touch. One backhoe can not get both.'),
@@ -153,7 +151,7 @@ work('dcgen', 'Engines', C, { who: 'One diesel a side. They have to be carrying 
 work('dcups', 'The UPS', C, { who: 'It turns street power into battery power and back again, all day long.', look: k => look.power(2, k), end: 'UPS A is landed' }, [
   st('Which lugs?', 'Main input, bypass or output', 15, V.rough('dcups'), 'Bypass is the way around it, so it can be serviced with the racks still up.'),
   st('Land the input', 'Seat it, torque it, stripe it. All three', 40, V.rough('dclug'), 'Torque first, stripe second. No stripe means nobody finished it.'),
-  st('Hands off', 'Wait for the wire inspector', 5, insp, 'Nothing gets covered until it is inspected. Hands in your pockets.'),
+  st('Hands off', 'Wait for the wire inspector', 8, V.rough('waitLook'), 'Nothing gets covered until it is inspected. Hands in your pockets.'),
 ]);
 work('dcbatt', 'The batteries', C, { who: 'Forty of them in a row make 480 volts, and you can not turn a battery off.', look: k => look.batt(k), end: 'String is closed' }, [
   st('Build the string', 'Minus to plus, down the shelf', 38, V.rough('dcstring'), 'Insulated tools, no rings, no watch. Ten on a shelf, four shelves, 480 volts.'),

@@ -15,7 +15,7 @@ work('fitout', 'Office fit-out', C, { who: 'Third floor, bare deck. Tenant moves
   st('Strap the run', '3 ft from the box, then every 10', 14, V.rough('strapEmt'), 'Within 3 ft of every box and fitting, then every 10 ft.'),
   st('Clip the lights', 'Four clips each. Hit them all', 12, V.rough('tapClips'), 'Clipped to the grid, and your cable never hangs on the ceiling wires.'),
   st('Make up the 277', 'Brown is this hot. Gray is its neutral', 14, V.rough('landLight277'), 'Brown, orange, yellow and gray is custom. The rule is to identify it and post it.'),
-  st('Where to core', 'The scan is on the floor. Tap clear concrete', 12, V.rough('spotCore'), 'Scan first. Poke-throughs have a minimum spacing too, and the fire rating depends on it.'),
+  st('Where to core', 'The scan is on the floor. Pick clear concrete', 12, V.rough('spotCore'), 'Scan first. Poke-throughs have a minimum spacing too, and the fire rating depends on it.'),
   st('Lights on', 'Throw the lighting panel', 9, V.rough('on', { back: on => { office(on ? 13 : 10); }, label: '277 LIGHTING' }), 'Three hundred feet of light. The foreman takes a picture of your rack, not of you.'),
 ]);
 
@@ -86,7 +86,7 @@ work('gear', 'Switchgear and a transformer', C, { who: 'New 480 gear, and a 75 k
   st('Bolt up', 'What gets bolted first?', 16, V.rough('seqGear'), 'Start every bolt by hand before you tighten any.'),
   st('Stack the washers', 'From the bus out', 11, V.rough('washers'), 'The crown faces the nut. Upside down, it cannot keep the squeeze on.'),
   st('Cross pattern', 'Follow the numbers', 12, V.rough('cross'), 'In passes, to the number on the label. One bolt to full first cocks the joint.'),
-  st('Stripe it', 'One swipe across nut and bar', 12, V.rough('tapStripe'), 'Torque first, stripe second. The stripe is a promise.'),
+  st('Stripe it', 'One mark across nut and bar', 12, V.rough('tapStripe'), 'Torque first, stripe second. The stripe is a promise.'),
   st('Free the core', 'Loosen the hold-downs. Leave them in', 12, V.rough('holdCore'), 'Bolted solid it hums the whole floor. Pull the painted shipping braces too.'),
   st('Land the 480', 'Three hots and no neutral. Match the tags', 14, V.rough('landDelta'), 'Three hots and a ground. A delta primary has no place for a neutral.'),
   st('Bond it once', 'Neutral to ground: how many places?', 12, V.rough('pickBond'), 'At XO or the first disconnect. One or the other, with the ground wire right there.'),

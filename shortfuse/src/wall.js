@@ -16,7 +16,7 @@ const WALL = (() => {
   /* shared by every run: x goes into the wood, y back up the cable, 0,0 on the wood */
   function staple(p, y, h, w = .3) { p.box(-.2 - h, y - .13, 0, .1, .26, w * 2 + .12, "#f3f1ea", "plain", { b: .04, g: .5 }); for (const u of [-w, w]) p.run([-.2 - h, y, u], [.7 - h, y, u], .035, "#c3c9cc", "metal"); }
   function hammer(p, y, h, k) { const back = 1 - Math.sin(k * Math.PI); p.push(-.3 - h - back * 2.2, y, .2, { rz: back * .5, k: .66 }); p.rod(-.55, 0, 0, .48, 1.1, "#aeb5b9", "metal", { rz: Math.PI / 2, b: .08 }); p.box(-1.6, -.35, 0, 1.2, .7, .6, "#8d959a", "metal", { b: .1 }); p.run([-1.5, 0, 0], [-1.9, -.5, 9], .32, TRED, "plain"); p.run([-1.68, -.23, 4], [-1.92, -.52, 9.4], .42, BLK, "plain"); p.pop(); }
-  let logo = null; const mark1 = () => { if (logo) return logo; const c = document.createElement("canvas"); c.width = 352; c.height = 96; const q = c.getContext("2d"); q.fillStyle = TRED; q.fillRect(0, 0, 352, 96); q.fillStyle = "#fff"; q.textAlign = "center"; q.font = "700 58px " + FONT; q.fillText(BRAND.power, 176, 60, 330); q.fillRect(24, 74, 304, 7); return logo = MINI.tex(c); };
+  let logo = null, logoAge; const mark1 = () => { if (logo && logoAge === MINI.age) return logo; logoAge = MINI.age; /* a phone that took the graphics back took this too */ const c = document.createElement("canvas"); c.width = 352; c.height = 96; const q = c.getContext("2d"); q.fillStyle = TRED; q.fillRect(0, 0, 352, 96); q.fillStyle = "#fff"; q.textAlign = "center"; q.font = "700 58px " + FONT; q.fillText(BRAND.power, 176, 60, 330); q.fillRect(24, 74, 304, 7); return logo = MINI.tex(c); };
   const V3m = (a, b, t) => a.map((v, i) => mix(v, b[i], t));
 
   function make(s, o, lv = 0) {
